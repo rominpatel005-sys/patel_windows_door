@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -291,18 +291,6 @@
 
   <!-- HEADER -->
   <header class="site-header" id="site-header">
-    <div class="topbar">
-      <div class="container topbar-inner">
-        <div class="topbar-left">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42C1.6 2.3 2.4 1.38 3.52 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.74a16 16 0 0 0 6.29 6.29l.86-.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-          <span>Free Quote: <a href="tel:07123456789" style="color:var(--gold-primary);font-weight:600;">07123 456 789</a></span>
-        </div>
-        <div class="topbar-right">
-          <span>&#10003; Free Measurement &amp; Quote</span>
-          <span>&#10003; Professional Installation</span>
-        </div>
-      </div>
-    </div>
     <div class="header-inner container">
       <a href="index.html" class="logo-link" aria-label="Patel Windows &amp; Doors Ltd Home">
         <div class="logo-icon">
@@ -314,6 +302,7 @@
         </div>
       </a>
       <nav class="nav-menu" id="nav-menu" aria-label="Primary Navigation">
+        <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close menu">&times;</button>
         <a href="index.html" class="nav-link">Home</a>
         <div class="nav-dropdown">
           <a href="windows.html" class="nav-link active">Windows <span class="dropdown-arrow"></span></a>
@@ -1100,6 +1089,82 @@
   })();
   </script>
 
+
+  <script id="mobile-nav-js">
+    /* ===== MOBILE NAV TOGGLE ===== */
+    (function () {
+      var toggle = document.getElementById('mobile-toggle');
+      var navMenu = document.querySelector('.nav-menu');
+      var mobileNavClose = document.getElementById('mobile-nav-close');
+      var body = document.body;
+      if (!toggle || !navMenu) return;
+
+      var originalParent = navMenu.parentNode;
+      var originalNextSibling = navMenu.nextSibling;
+
+      function openNav() {
+        if (navMenu.parentNode !== body) body.appendChild(navMenu);
+        navMenu.classList.add('open');
+        toggle.setAttribute('aria-expanded', 'true');
+        body.style.overflow = 'hidden';
+      }
+      function closeNav() {
+        navMenu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        body.style.overflow = '';
+        setTimeout(function () {
+          if (!navMenu.classList.contains('open') && navMenu.parentNode === body) {
+            originalParent.insertBefore(navMenu, originalNextSibling);
+          }
+        }, 400);
+      }
+
+      toggle.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (navMenu.classList.contains('open')) { closeNav(); } else { openNav(); }
+      }, true);
+
+      if (mobileNavClose) {
+        mobileNavClose.addEventListener('click', function (e) {
+          e.preventDefault(); e.stopPropagation(); closeNav();
+        }, true);
+      }
+
+      navMenu.querySelectorAll('.nav-dropdown > .nav-link').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          if (window.innerWidth > 992) return;
+          e.preventDefault(); e.stopPropagation();
+          var parent = link.closest('.nav-dropdown');
+          var isOpen = parent.classList.contains('open');
+          navMenu.querySelectorAll('.nav-dropdown').forEach(function (d) { d.classList.remove('open'); });
+          if (!isOpen) parent.classList.add('open');
+        }, true);
+      });
+
+      navMenu.querySelectorAll('a.nav-link:not(.nav-dropdown > .nav-link)').forEach(function (link) {
+        link.addEventListener('click', function () { if (window.innerWidth <= 992) closeNav(); });
+      });
+
+      navMenu.querySelectorAll('.nav-dropdown-item').forEach(function (item) {
+        item.addEventListener('click', function () { closeNav(); });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && e.target !== toggle && !toggle.contains(e.target)) closeNav();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && navMenu.classList.contains('open')) closeNav();
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 992) {
+          closeNav();
+          if (navMenu.parentNode === body) originalParent.insertBefore(navMenu, originalNextSibling);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
 
