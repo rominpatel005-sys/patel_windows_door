@@ -1373,6 +1373,184 @@
 
   </main>
 
+  <!-- ===== CUSTOMER TESTIMONIALS SECTION ===== -->
+  <section id="testimonials-section"
+    style="padding:90px 0 80px; background:linear-gradient(180deg,#080f20 0%,#101B3D 60%,#0d1835 100%); position:relative; overflow:hidden;">
+    <!-- Background decoration -->
+    <div
+      style="position:absolute;top:-80px;left:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(214,179,106,0.06) 0%,transparent 70%);pointer-events:none;">
+    </div>
+    <div
+      style="position:absolute;bottom:-60px;right:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(214,179,106,0.05) 0%,transparent 70%);pointer-events:none;">
+    </div>
+
+    <div class="container" style="position:relative;z-index:1;">
+
+      <!-- Header -->
+      <div style="text-align:center;margin-bottom:56px;">
+        <span
+          style="display:inline-block;background:rgba(214,179,106,0.12);border:1px solid rgba(214,179,106,0.3);color:#D6B36A;font-size:0.78rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:6px 18px;border-radius:20px;margin-bottom:18px;">Customer
+          Reviews</span>
+        <h2
+          style="font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:#fff;margin:0 0 14px;">
+          What Our <span style="color:#D6B36A;">Customers Say</span></h2>
+        <p style="color:rgba(200,210,230,0.65);font-size:1rem;max-width:520px;margin:0 auto;">Real feedback from our
+          valued customers — shared directly from their experience with us.</p>
+      </div>
+
+      <!-- Star summary bar -->
+      <div id="testi-summary"
+        style="display:none; justify-content:center;align-items:center;gap:32px;margin-bottom:48px;flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div id="avg-score"
+            style="font-family:'Outfit',sans-serif;font-size:3.5rem;font-weight:800;color:#D6B36A;line-height:1;">5.0
+          </div>
+          <div id="avg-stars" style="color:#D6B36A;font-size:1.4rem;margin:4px 0;">★★★★★</div>
+          <div id="avg-label" style="color:rgba(200,210,230,0.55);font-size:0.8rem;">Average Rating</div>
+        </div>
+        <div style="width:1px;height:60px;background:rgba(214,179,106,0.2);"></div>
+        <div style="text-align:center;">
+          <div id="total-count"
+            style="font-family:'Outfit',sans-serif;font-size:3.5rem;font-weight:800;color:#D6B36A;line-height:1;">0
+          </div>
+          <div style="color:rgba(200,210,230,0.55);font-size:0.8rem;margin-top:4px;">Total Reviews</div>
+        </div>
+      </div>
+
+      <!-- Cards grid -->
+      <div id="testi-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;">
+      </div>
+
+      <!-- Empty state -->
+      <div id="testi-empty" style="text-align:center;padding:60px 20px;">
+        <div style="font-size:3rem;margin-bottom:16px;">💬</div>
+        <h3 style="color:rgba(255,255,255,0.7);font-size:1.2rem;font-weight:600;margin:0 0 10px;">No Reviews Yet</h3>
+        <p style="color:rgba(200,210,230,0.45);font-size:0.9rem;margin:0;">Be the first to share your experience with
+          us!</p>
+      </div>
+
+      <!-- CTA button -->
+      <div id="testi-cta" style="display:none;text-align:center;margin-top:44px;">
+        <a href="feedback.html" class="btn btn-outline"
+          style="border-color:#D6B36A;color:#D6B36A;font-size:0.95rem;padding:13px 32px;font-weight:700;display:inline-flex;align-items:center;gap:8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+          Share Your Experience
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    /* ===== TESTIMONIALS LOADER ===== */
+    (function () {
+      var SERVICE_LABELS = {
+        'upvc-windows': 'uPVC Windows', 'aluminium-windows': 'Aluminium Windows',
+        'flush-casement': 'Flush Casement Windows', 'sliding-sash': 'Sliding Sash Windows',
+        'tilt-turn': 'Tilt & Turn Windows', 'french-casement': 'French Casement Windows',
+        'bay-bow': 'Bay & Bow Windows', 'heritage': 'Heritage Windows',
+        'timber': 'Timber Windows', 'roof-skylights': 'Roof Skylights',
+        'commercial-windows': 'Commercial Windows', 'bespoke-windows': 'Bespoke Windows',
+        'upvc-doors': 'uPVC Doors', 'composite-doors': 'Composite Doors',
+        'bifold-doors': 'Bifold Doors', 'conservatory': 'Conservatory',
+        'roof-lantern': 'Roof Lantern', 'clear-double': 'Clear Double Glazing',
+        'triple-glazing': 'Triple Glazing', 'low-e': 'Low-E Glass',
+        'toughened': 'Toughened Glass', 'laminated': 'Laminated Glass',
+        'acoustic': 'Acoustic Glass', 'solar-control': 'Solar Control Glass',
+        'obscure': 'Obscure Glass', 'frosted': 'Frosted Glass',
+        'georgian': 'Georgian Glass', 'leaded': 'Leaded Glass',
+        'tinted': 'Tinted Glass', 'fascia-guttering': 'Fascia & Guttering',
+        'repairs': 'Repair Service', 'other': 'General Service',
+        'General Service': 'General Service', '': 'Our Products'
+      };
+
+      function stars(n) {
+        var s = '';
+        for (var i = 1; i <= 5; i++) s += i <= n ? '★' : '☆';
+        return s;
+      }
+
+      function recommend(val) {
+        if (val === 'yes') return '<span style="color:#4ade80;font-size:0.78rem;">👍 Would recommend</span>';
+        if (val === 'maybe') return '<span style="color:#facc15;font-size:0.78rem;">🤔 Maybe recommend</span>';
+        if (val === 'no') return '<span style="color:#f87171;font-size:0.78rem;">👎 Not sure</span>';
+        return '';
+      }
+
+      function avatarLetter(svc) {
+        return (SERVICE_LABELS[svc] || svc || 'C').charAt(0).toUpperCase();
+      }
+
+      function avatarColor(id) {
+        var colors = ['#D6B36A', '#7C9ED9', '#78C07A', '#E07C7C', '#B07CCC', '#5BC4D4'];
+        return colors[id % colors.length];
+      }
+
+      function render() {
+        var grid = document.getElementById('testi-grid');
+        var empty = document.getElementById('testi-empty');
+        var cta = document.getElementById('testi-cta');
+        var summ = document.getElementById('testi-summary');
+        if (!grid) return;
+
+        var items = [];
+        try { items = JSON.parse(localStorage.getItem('patel_feedbacks') || '[]'); } catch (e) { }
+
+        if (!items.length) {
+          empty.style.display = 'block';
+          grid.style.display = 'none';
+          return;
+        }
+
+        empty.style.display = 'none';
+        grid.style.display = 'grid';
+        cta.style.display = 'block';
+        summ.style.display = 'flex';
+
+        // Summary
+        var total = items.length;
+        var avg = items.reduce(function (a, b) { return a + (b.rating || 0); }, 0) / total;
+        document.getElementById('total-count').textContent = total;
+        document.getElementById('avg-score').textContent = avg.toFixed(1);
+        document.getElementById('avg-stars').textContent = stars(Math.round(avg));
+
+        // Cards (max 6 on homepage)
+        var show = items.slice(0, 6);
+        grid.innerHTML = show.map(function (item, idx) {
+          var svcLabel = SERVICE_LABELS[item.product] || item.product || 'Our Products';
+          var col = avatarColor(idx);
+          var letter = avatarLetter(item.product);
+          var msg = item.message ? item.message : '';
+          var shortMsg = msg.length > 160 ? msg.substring(0, 157) + '…' : msg;
+
+          return '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(214,179,106,0.18);border-radius:16px;padding:28px 24px;position:relative;overflow:hidden;transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.borderColor=\'rgba(214,179,106,0.5)\';this.style.transform=\'translateY(-4px)\';this.style.boxShadow=\'0 12px 36px rgba(0,0,0,0.35)\'" onmouseout="this.style.borderColor=\'rgba(214,179,106,0.18)\';this.style.transform=\'\';this.style.boxShadow=\'\'">'
+            + '<div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,' + col + ',transparent);"></div>'
+            + '<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">'
+            + '<div style="width:46px;height:46px;border-radius:50%;background:' + col + '22;border:2px solid ' + col + ';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:' + col + ';flex-shrink:0;">' + letter + '</div>'
+            + '<div>'
+            + '<div style="color:#fff;font-weight:700;font-size:0.95rem;">' + svcLabel + '</div>'
+            + '<div style="color:rgba(200,210,230,0.5);font-size:0.76rem;margin-top:2px;">' + (item.date || '') + '</div>'
+            + '</div>'
+            + '<div style="margin-left:auto;color:#D6B36A;font-size:1rem;letter-spacing:1px;">' + stars(item.rating) + '</div>'
+            + '</div>'
+            + (shortMsg ? '<p style="color:rgba(200,215,235,0.8);font-size:0.9rem;line-height:1.65;margin:0 0 14px;font-style:italic;">"' + shortMsg.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '"</p>' : '')
+            + (item.recommend ? '<div>' + recommend(item.recommend) + '</div>' : '')
+            + '</div>';
+        }).join('');
+      }
+
+      // Run on load + listen for storage changes (cross-tab)
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', render);
+      } else {
+        render();
+      }
+      window.addEventListener('storage', render);
+    })();
+  </script>
   <!-- ================= SITE FOOTER ================= -->
   <footer class="site-footer">
     <div class="container">
@@ -1392,10 +1570,7 @@
               <span class="logo-tagline">ARCHITECTURAL SYSTEMS</span>
             </div>
           </a>
-          <p>
-            International manufacturers of high-performance architectural fenestration, panoramic sliding glass walls,
-            grand pivot doors, and certified hurricane-resistant glass systems.
-          </p>
+
         </div>
 
         <div>
