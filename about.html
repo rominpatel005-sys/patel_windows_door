@@ -380,6 +380,7 @@
 
       el.addEventListener('click', function (e) {
         if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (window.innerWidth <= 992 && el.closest('.nav-dropdown') && el.classList.contains('nav-link')) return;
         e.preventDefault();
         e.stopPropagation();
         runTransition(href);

@@ -3796,7 +3796,8 @@ ul {
 /* ============================================================
    PAGE TRANSITION OVERLAY — Door animation on nav click
    ============================================================ */
-#page-transition {
+#page-transition,
+#fab-door-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -3815,14 +3816,26 @@ ul {
   transition: opacity 0.25s ease;
 }
 
-#page-transition.pt-active {
+#fab-door-overlay {
+  z-index: 10000000;
+}
+
+#page-transition.pt-active,
+#fab-door-overlay.pt-active {
   opacity: 1;
   pointer-events: all;
+}
+
+#fab-door-overlay.fab-door-fadeout {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
 }
 
 /* Scene wrapper inside transition overlay */
 .pt-scene {
   position: relative;
+  z-index: 2;
   width: min(520px, 86vw);
   height: min(600px, 80vh);
   perspective: 1800px;
@@ -3978,14 +3991,17 @@ ul {
 }
 
 /* Background particles reuse */
-#page-transition .di-bg {
+#page-transition .di-bg,
+#fab-door-overlay .di-bg {
   position: absolute;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
+  z-index: 1;
 }
 
-#page-transition .di-particle {
+#page-transition .di-particle,
+#fab-door-overlay .di-particle {
   position: absolute;
   bottom: -20px;
   width: 3px;
@@ -4008,18 +4024,113 @@ ul {
 }
 
 /* ---- Door open state ---- */
-#page-transition.pt-open .pt-scene .di-door-left {
+#page-transition.pt-open .pt-scene .di-door-left,
+#fab-door-overlay.pt-open .pt-scene .di-door-left {
   transform: perspective(1800px) rotateY(-96deg);
   box-shadow: 30px 0 60px rgba(0, 0, 0, 0.6);
 }
 
-#page-transition.pt-open .pt-scene .di-door-right {
+#page-transition.pt-open .pt-scene .di-door-right,
+#fab-door-overlay.pt-open .pt-scene .di-door-right {
   transform: perspective(1800px) rotateY(96deg);
   box-shadow: -30px 0 60px rgba(0, 0, 0, 0.6);
 }
 
-#page-transition.pt-open .pt-scene .di-seam {
+#page-transition.pt-open .pt-scene .di-seam,
+#fab-door-overlay.pt-open .pt-scene .di-seam {
   opacity: 0;
+}
+
+/* ---- Page Transition & FAB Door: Brand name (pt-welcome) ---- */
+#page-transition .pt-welcome,
+#fab-door-overlay .pt-welcome {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.92) translateY(10px);
+  transition: opacity 0.45s ease 0.3s, transform 0.45s ease 0.3s;
+}
+
+#page-transition.pt-open .pt-welcome,
+#fab-door-overlay.pt-open .pt-welcome {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.pt-welcome .di-welcome-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+}
+
+.pt-welcome .di-logo-wrap {
+  filter: drop-shadow(0 0 24px rgba(214, 179, 106, 0.5));
+  animation: diLogoPulseGlobal 2.5s ease-in-out infinite;
+}
+
+@keyframes diLogoPulseGlobal {
+  0%, 100% {
+    filter: drop-shadow(0 0 18px rgba(214, 179, 106, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 36px rgba(214, 179, 106, 0.75));
+  }
+}
+
+.pt-welcome .di-gold-line {
+  width: 160px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #D6B36A 30%, #EDD28E 50%, #D6B36A 70%, transparent);
+}
+
+.pt-welcome .di-sub {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(0.7rem, 2.2vw, 1rem);
+  letter-spacing: 0.45em;
+  color: #D6B36A;
+  font-weight: 700;
+  margin: 0;
+}
+
+.pt-welcome .di-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.4rem, 7vw, 5.5rem);
+  font-weight: 900;
+  color: #FFFFFF;
+  line-height: 1.08;
+  margin: 0;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.6), 0 0 60px rgba(16, 27, 61, 0.8);
+}
+
+.pt-welcome .di-title span {
+  color: #D6B36A;
+  display: block;
+  font-size: 85%;
+}
+
+.pt-welcome .di-tagline {
+  font-size: clamp(0.75rem, 2vw, 1.05rem);
+  color: #C8D0E0;
+  letter-spacing: 0.12em;
+  margin: 0;
+  font-weight: 500;
+}
+
+.pt-welcome .di-est {
+  font-size: clamp(0.55rem, 1.4vw, 0.72rem);
+  color: rgba(200, 208, 224, 0.5);
+  letter-spacing: 0.28em;
+  margin: 0;
+  font-weight: 600;
 }
 
 /* ---- Mobile ---- */
@@ -4032,32 +4143,43 @@ ul {
     perspective: 700px;
   }
 
-  #page-transition.pt-open .pt-scene .di-door-left {
+  #page-transition.pt-open .pt-scene .di-door-left,
+  #fab-door-overlay.pt-open .pt-scene .di-door-left {
     transform: perspective(700px) rotateY(-86deg);
   }
 
-  #page-transition.pt-open .pt-scene .di-door-right {
+  #page-transition.pt-open .pt-scene .di-door-right,
+  #fab-door-overlay.pt-open .pt-scene .di-door-right {
     transform: perspective(700px) rotateY(86deg);
   }
-}
 
-/* ---- Page Transition: Brand name (pt-welcome) ---- */
-#page-transition .pt-welcome {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 5;
-  pointer-events: none;
-  opacity: 0;
-  transform: scale(0.92) translateY(10px);
-  transition: opacity 0.5s ease 0.6s, transform 0.5s ease 0.6s;
-}
+  .pt-welcome .di-welcome-inner {
+    padding: 12px 8px;
+    gap: 6px;
+  }
 
-#page-transition.pt-open .pt-welcome {
-  opacity: 1;
-  transform: scale(1) translateY(0);
+  .pt-welcome .di-title {
+    font-size: clamp(1.1rem, 6vw, 1.7rem);
+  }
+
+  .pt-welcome .di-sub {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+  }
+
+  .pt-welcome .di-est {
+    font-size: 0.45rem;
+    letter-spacing: 0.08em;
+  }
+
+  .pt-welcome .di-logo-wrap svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pt-welcome .di-gold-line {
+    width: 65px;
+  }
 }
 
 
