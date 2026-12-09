@@ -562,7 +562,9 @@
               <a href="doors.html#single-upvc-doors" class="nav-dropdown-item"><span class="item-num">1</span> Single Upvc Doors</a>
               <a href="doors.html#composite-doors" class="nav-dropdown-item"><span class="item-num">2</span> Composite Doors</a>
               <a href="doors.html#bifold-doors" class="nav-dropdown-item"><span class="item-num">3</span> Bifold Doors</a>
-            </div>
+            <a href="doors.html#french-doors" class="nav-dropdown-item"><span class="item-num">4</span> French Doors</a>
+            <a href="doors.html#patio-doors" class="nav-dropdown-item"><span class="item-num">5</span> Patio Doors</a>
+          </div>
           </div>
           <div class="nav-dropdown">
             <a href="conservatories.html" class="nav-link active">Conservatories &amp; Roofing <span class="dropdown-arrow"></span></a>
@@ -905,7 +907,7 @@
 
   .fab-group {
     position:fixed; bottom:28px; right:28px;
-    z-index:9999999;
+    z-index:50000;
     display:flex; flex-direction:column; align-items:flex-end; gap:10px;
     animation: fabSlideIn 0.55s cubic-bezier(0.34,1.56,0.64,1) 0.3s both;
   }
@@ -1055,7 +1057,7 @@
       if (navigating) return;
       navigating = true;
 
-      pt.style.display = 'flex';
+      var _nm = document.querySelector('.nav-menu'); if (_nm && _nm.classList.contains('open')) { _nm.classList.remove('open'); } pt.style.display = 'flex';
 
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {

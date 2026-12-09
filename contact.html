@@ -154,6 +154,8 @@
             <a href="doors.html#single-upvc-doors" class="nav-dropdown-item"><span class="item-num">1</span> Single Upvc Doors</a>
             <a href="doors.html#composite-doors" class="nav-dropdown-item"><span class="item-num">2</span> Composite Doors</a>
             <a href="doors.html#bifold-doors" class="nav-dropdown-item"><span class="item-num">3</span> Bifold Doors</a>
+          <a href="doors.html#french-doors" class="nav-dropdown-item"><span class="item-num">4</span> French Doors</a>
+            <a href="doors.html#patio-doors" class="nav-dropdown-item"><span class="item-num">5</span> Patio Doors</a>
           </div>
         </div>
         <div class="nav-dropdown">
@@ -561,7 +563,7 @@
       if (navigating) return;
       navigating = true;
 
-      pt.style.display = 'flex';
+      var _nm = document.querySelector('.nav-menu'); if (_nm && _nm.classList.contains('open')) { _nm.classList.remove('open'); } pt.style.display = 'flex';
 
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {

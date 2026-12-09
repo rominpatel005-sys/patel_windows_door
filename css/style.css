@@ -3796,29 +3796,31 @@ ul {
 /* ============================================================
    PAGE TRANSITION OVERLAY — Door animation on nav click
    ============================================================ */
-#page-transition,
-#fab-door-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 999999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: radial-gradient(ellipse at 50% 60%, #1e2f60 0%, #101B3D 55%, #060d20 100%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-}
 
-#fab-door-overlay {
-  z-index: 10000000;
-}
+  #page-transition,
+  #fab-door-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 10000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 60%, #1e2f60 0%, #101B3D 55%, #060d20 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+    #fab-door-overlay {
+      z-index: 10000001;
+    }
 
 #page-transition.pt-active,
 #fab-door-overlay.pt-active {
@@ -3991,6 +3993,7 @@ ul {
 }
 
 /* Background particles reuse */
+
 #page-transition .di-bg,
 #fab-door-overlay .di-bg {
   position: absolute;
@@ -3999,6 +4002,7 @@ ul {
   overflow: hidden;
   z-index: 1;
 }
+
 
 #page-transition .di-particle,
 #fab-door-overlay .di-particle {
@@ -4024,11 +4028,13 @@ ul {
 }
 
 /* ---- Door open state ---- */
+
 #page-transition.pt-open .pt-scene .di-door-left,
 #fab-door-overlay.pt-open .pt-scene .di-door-left {
   transform: perspective(1800px) rotateY(-96deg);
   box-shadow: 30px 0 60px rgba(0, 0, 0, 0.6);
 }
+
 
 #page-transition.pt-open .pt-scene .di-door-right,
 #fab-door-overlay.pt-open .pt-scene .di-door-right {
@@ -4036,10 +4042,11 @@ ul {
   box-shadow: -30px 0 60px rgba(0, 0, 0, 0.6);
 }
 
-#page-transition.pt-open .pt-scene .di-seam,
-#fab-door-overlay.pt-open .pt-scene .di-seam {
-  opacity: 0;
-}
+              #page-transition.pt-open .pt-scene .di-seam,
+              #fab-door-overlay.pt-open .pt-scene .di-seam {
+                opacity: 0;
+                transition: opacity 0.2s ease 0.1s;
+              }
 
 /* ---- Page Transition & FAB Door: Brand name (pt-welcome) ---- */
 #page-transition .pt-welcome,
@@ -4077,9 +4084,12 @@ ul {
 }
 
 @keyframes diLogoPulseGlobal {
-  0%, 100% {
+
+  0%,
+  100% {
     filter: drop-shadow(0 0 18px rgba(214, 179, 106, 0.4));
   }
+
   50% {
     filter: drop-shadow(0 0 36px rgba(214, 179, 106, 0.75));
   }
@@ -4177,10 +4187,17 @@ ul {
     height: 44px;
   }
 
-  .pt-welcome .di-gold-line {
-    width: 65px;
-  }
-}
+                    .pt-welcome .di-gold-line {
+                      width: 65px;
+                    }
+
+                    .pt-welcome .di-tagline {
+                      font-size: 0.68rem;
+                      max-width: 76vw;
+                      line-height: 1.4;
+                      letter-spacing: 0.06em;
+                    }
+                  }
 
 
 /* ===== MOBILE HORIZONTAL SCROLL FIX ===== */
