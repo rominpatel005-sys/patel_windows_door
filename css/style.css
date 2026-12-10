@@ -2959,16 +2959,36 @@ ul {
     right: 14px;
     background: rgba(214, 179, 106, 0.12);
     border: 1.5px solid rgba(214, 179, 106, 0.5);
-    color: #D6B36A;
-    font-size: 1.5rem;
-    line-height: 1;
+    color: transparent;
+    font-size: 0;
+    line-height: 0;
     width: 40px;
     height: 40px;
     border-radius: 8px;
     cursor: pointer;
     z-index: 10001;
     padding: 0;
-    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .mobile-nav-close::before,
+  .mobile-nav-close::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 2.2px;
+    background: #D6B36A;
+    border-radius: 2px;
+  }
+
+  .mobile-nav-close::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .mobile-nav-close::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
   }
 
   .nav-link {
