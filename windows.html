@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -1019,9 +1019,11 @@
 
     var navigating = false;
 
-    function runTransition(href) {
+    window.addEventListener('pageshow', function () { navigating = false; });
+function runTransition(href) {
       if (navigating) return;
       navigating = true;
+      document.dispatchEvent(new CustomEvent("patel:navigating"));
 
       var _nm = document.querySelector('.nav-menu'); if (_nm && _nm.classList.contains('open')) { _nm.classList.remove('open'); } pt.style.display = 'flex';
 
@@ -1035,7 +1037,7 @@
               if (href === 'index.html' || href.endsWith('/index.html') || href.endsWith('/')) {
                 sessionStorage.setItem('pt_navigated', '1');
               }
-              window.location.href = href;
+              if (history.state && history.state.patelOverlay) { window.location.replace(href); } else { window.location.href = href; }
             }, 1200);
           }, 200);
         });
@@ -1413,6 +1415,7 @@
     })();
   </script>
 
+  <script src="js/back-nav.js"></script>
 </body>
 </html>
 
