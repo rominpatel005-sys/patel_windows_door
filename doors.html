@@ -641,6 +641,21 @@
             in a wide range of colours, glass designs and finishes to complement every home.</p>
           <div class="doors-cat-divider"></div>
           <div class="doors-img-grid" id="single-door-grid">
+            <div class="doors-img-card" data-src="assets/images/products/single-upvc-1.jpg">
+              <img src="assets/images/products/single-upvc-1.jpg" alt="Anthracite Grey Half-Glazed Single uPVC Door" loading="lazy" />
+            </div>
+            <div class="doors-img-card" data-src="assets/images/products/single-upvc-2.jpg">
+              <img src="assets/images/products/single-upvc-2.jpg" alt="White Full-Glass Obscure Single uPVC Door" loading="lazy" />
+            </div>
+            <div class="doors-img-card" data-src="assets/images/products/single-upvc-3.jpg">
+              <img src="assets/images/products/single-upvc-3.jpg" alt="Anthracite Grey uPVC Door with Side Window" loading="lazy" />
+            </div>
+            <div class="doors-img-card" data-src="assets/images/products/single-upvc-4.jpg">
+              <img src="assets/images/products/single-upvc-4.jpg" alt="White Half-Panel Half-Glass Single uPVC Door" loading="lazy" />
+            </div>
+            <div class="doors-img-card" data-src="assets/images/products/single-upvc-5.jpg">
+              <img src="assets/images/products/single-upvc-5.jpg" alt="White Single uPVC Door with Attached Casement Window" loading="lazy" />
+            </div>
           </div>
         </div>
       </section>
@@ -1291,9 +1306,11 @@
 
       var navigating = false;
 
+      window.addEventListener('pageshow', function () { navigating = false; });
       function runTransition(href) {
         if (navigating) return;
         navigating = true;
+        document.dispatchEvent(new CustomEvent("patel:navigating"));
 
         var _nm = document.querySelector('.nav-menu'); if (_nm && _nm.classList.contains('open')) { _nm.classList.remove('open'); } pt.style.display = 'flex';
 
@@ -1307,7 +1324,7 @@
                 if (href === 'index.html' || href.endsWith('/index.html') || href.endsWith('/')) {
                   sessionStorage.setItem('pt_navigated', '1');
                 }
-                window.location.href = href;
+                if (history.state && history.state.patelOverlay) { window.location.replace(href); } else { window.location.href = href; }
               }, 1200);
             }, 200);
           });
@@ -1837,6 +1854,7 @@
     })();
   </script>
 
+  <script src="js/back-nav.js"></script>
 </body>
 
 </html>
