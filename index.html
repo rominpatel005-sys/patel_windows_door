@@ -701,60 +701,58 @@
       var intro = document.getElementById('door-intro');
       if (!intro) return;
 
-      // If navigated via page-transition animation, skip startup door intro
-      if (sessionStorage.getItem('pt_navigated') === '1') {
-        var isBackForward = false;
-        try {
-          var navEntries = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation');
-          if (navEntries && navEntries.length && navEntries[0].type === 'back_forward') isBackForward = true;
-          else if (window.performance && performance.navigation && performance.navigation.type === 2) isBackForward = true;
-        } catch (e) { }
+      var isBackForward = false;
+      try {
+        var navEntries = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation');
+        if (navEntries && navEntries.length && navEntries[0].type === 'back_forward') isBackForward = true;
+        else if (window.performance && performance.navigation && performance.navigation.type === 2) isBackForward = true;
+      } catch (e) { }
 
-        // If navigated via page-transition animation or browser Back/Forward, skip startup door intro
-        if (sessionStorage.getItem('pt_navigated') === '1' || isBackForward) {
-          sessionStorage.removeItem('pt_navigated');
-          if (intro.parentNode) intro.parentNode.removeChild(intro);
-          document.body.style.overflow = '';
-          return;
+      // If navigated via page-transition animation or browser Back/Forward, skip startup door intro
+      if (sessionStorage.getItem('pt_navigated') === '1' || isBackForward) {
+        sessionStorage.removeItem('pt_navigated');
+        if (intro.parentNode) intro.parentNode.removeChild(intro);
+        document.body.style.overflow = '';
+        return;
+      }
+
+      document.body.style.overflow = 'hidden';
+
+      // FIX: Lock door intro to full viewport on mobile
+      function setMobileHeight() {
+        if (window.innerWidth <= 768) {
+          intro.style.position = 'fixed';
+          intro.style.top = '0';
+          intro.style.left = '0';
+          intro.style.right = '0';
+          intro.style.bottom = '0';
+          intro.style.width = '100vw';
+          intro.style.height = window.innerHeight + 'px';
+          intro.style.overflow = 'hidden';
+          intro.style.zIndex = '99999';
+          intro.style.display = 'flex';
+          intro.style.alignItems = 'center';
+          intro.style.justifyContent = 'center';
         }
+      }
+      setMobileHeight();
+      window.addEventListener('resize', setMobileHeight);
+      window.addEventListener('orientationchange', function () { setTimeout(setMobileHeight, 100); });
 
-        document.body.style.overflow = 'hidden';
+      // Open doors at 500ms
+      setTimeout(function () { intro.classList.add('doors-opening'); }, 500);
 
-        // FIX: Lock door intro to full viewport on mobile
-        function setMobileHeight() {
-          if (window.innerWidth <= 768) {
-            intro.style.position = 'fixed';
-            intro.style.top = '0';
-            intro.style.left = '0';
-            intro.style.right = '0';
-            intro.style.bottom = '0';
-            intro.style.width = '100vw';
-            intro.style.height = window.innerHeight + 'px';
-            intro.style.overflow = 'hidden';
-            intro.style.zIndex = '99999';
-            intro.style.display = 'flex';
-            intro.style.alignItems = 'center';
-            intro.style.justifyContent = 'center';
-          }
-        }
-        setMobileHeight();
-        window.addEventListener('resize', setMobileHeight);
-        window.addEventListener('orientationchange', function () { setTimeout(setMobileHeight, 100); });
+      // Fade out at 3.6s
+      setTimeout(function () {
+        intro.classList.add('fade-out');
+        document.body.style.overflow = '';
+      }, 3600);
 
-        // Open doors at 500ms
-        setTimeout(function () { intro.classList.add('doors-opening'); }, 500);
-
-        // Fade out at 3.6s
-        setTimeout(function () {
-          intro.classList.add('fade-out');
-          document.body.style.overflow = '';
-        }, 3600);
-
-        // Remove from DOM at 4.7s
-        setTimeout(function () {
-          if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
-        }, 4700);
-      }) ();
+      // Remove from DOM at 4.7s
+      setTimeout(function () {
+        if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+      }, 4700);
+    })();
   </script>
 
   <!-- ================= SITE HEADER ================= -->
