@@ -703,49 +703,58 @@
 
       // If navigated via page-transition animation, skip startup door intro
       if (sessionStorage.getItem('pt_navigated') === '1') {
-        sessionStorage.removeItem('pt_navigated');
-        if (intro.parentNode) intro.parentNode.removeChild(intro);
-        document.body.style.overflow = '';
-        return;
-      }
+        var isBackForward = false;
+        try {
+          var navEntries = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation');
+          if (navEntries && navEntries.length && navEntries[0].type === 'back_forward') isBackForward = true;
+          else if (window.performance && performance.navigation && performance.navigation.type === 2) isBackForward = true;
+        } catch (e) { }
 
-      document.body.style.overflow = 'hidden';
-
-      // FIX: Lock door intro to full viewport on mobile
-      function setMobileHeight() {
-        if (window.innerWidth <= 768) {
-          intro.style.position = 'fixed';
-          intro.style.top = '0';
-          intro.style.left = '0';
-          intro.style.right = '0';
-          intro.style.bottom = '0';
-          intro.style.width = '100vw';
-          intro.style.height = window.innerHeight + 'px';
-          intro.style.overflow = 'hidden';
-          intro.style.zIndex = '99999';
-          intro.style.display = 'flex';
-          intro.style.alignItems = 'center';
-          intro.style.justifyContent = 'center';
+        // If navigated via page-transition animation or browser Back/Forward, skip startup door intro
+        if (sessionStorage.getItem('pt_navigated') === '1' || isBackForward) {
+          sessionStorage.removeItem('pt_navigated');
+          if (intro.parentNode) intro.parentNode.removeChild(intro);
+          document.body.style.overflow = '';
+          return;
         }
-      }
-      setMobileHeight();
-      window.addEventListener('resize', setMobileHeight);
-      window.addEventListener('orientationchange', function () { setTimeout(setMobileHeight, 100); });
 
-      // Open doors at 500ms
-      setTimeout(function () { intro.classList.add('doors-opening'); }, 500);
+        document.body.style.overflow = 'hidden';
 
-      // Fade out at 3.6s
-      setTimeout(function () {
-        intro.classList.add('fade-out');
-        document.body.style.overflow = '';
-      }, 3600);
+        // FIX: Lock door intro to full viewport on mobile
+        function setMobileHeight() {
+          if (window.innerWidth <= 768) {
+            intro.style.position = 'fixed';
+            intro.style.top = '0';
+            intro.style.left = '0';
+            intro.style.right = '0';
+            intro.style.bottom = '0';
+            intro.style.width = '100vw';
+            intro.style.height = window.innerHeight + 'px';
+            intro.style.overflow = 'hidden';
+            intro.style.zIndex = '99999';
+            intro.style.display = 'flex';
+            intro.style.alignItems = 'center';
+            intro.style.justifyContent = 'center';
+          }
+        }
+        setMobileHeight();
+        window.addEventListener('resize', setMobileHeight);
+        window.addEventListener('orientationchange', function () { setTimeout(setMobileHeight, 100); });
 
-      // Remove from DOM at 4.7s
-      setTimeout(function () {
-        if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
-      }, 4700);
-    })();
+        // Open doors at 500ms
+        setTimeout(function () { intro.classList.add('doors-opening'); }, 500);
+
+        // Fade out at 3.6s
+        setTimeout(function () {
+          intro.classList.add('fade-out');
+          document.body.style.overflow = '';
+        }, 3600);
+
+        // Remove from DOM at 4.7s
+        setTimeout(function () {
+          if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+        }, 4700);
+      }) ();
   </script>
 
   <!-- ================= SITE HEADER ================= -->
@@ -1032,7 +1041,7 @@
                   <div class="h3s-label">Composite Doors</div>
                 </div>
                 <div class="h3s-slide">
-                  <img src="IMG/door/upcv/1.jpeg" alt="uPVC Doors" loading="lazy">
+                  <img src="assets/images/products/single-upvc-1.jpg" alt="uPVC Doors" loading="lazy">
                   <div class="h3s-label">uPVC Doors</div>
                 </div>
                 <div class="h3s-slide">
@@ -1040,12 +1049,24 @@
                   <div class="h3s-label">Bifold Doors</div>
                 </div>
                 <div class="h3s-slide">
-                  <img src="IMG/roofing/roof lanterns/1.jpeg" alt="Roof Lanterns 2" loading="lazy">
+                  <img src="assets/images/products/french-1.jpg" alt="French Doors" loading="lazy">
+                  <div class="h3s-label">French Doors</div>
+                </div>
+                <div class="h3s-slide">
+                  <img src="assets/images/products/patio-1.jpg" alt="Patio Doors" loading="lazy">
+                  <div class="h3s-label">Patio Doors</div>
+                </div>
+                <div class="h3s-slide">
+                  <img src="IMG/roofing/roof lanterns/1.jpeg" alt="Roof Lanterns" loading="lazy">
                   <div class="h3s-label">Roof Lanterns</div>
                 </div>
                 <div class="h3s-slide">
-                  <img src="IMG/roofing/conservatories/1.jpeg" alt="Conservatories" loading="lazy">
+                  <img src="IMG/roofing/conservatory/1.jpeg" alt="Conservatories" loading="lazy">
                   <div class="h3s-label">Conservatories</div>
+                </div>
+                <div class="h3s-slide">
+                  <img src="images/fascia-gallery-1.jpg" alt="Fascia &amp; Gutterings" loading="lazy">
+                  <div class="h3s-label">Fascia &amp; Gutterings</div>
                 </div>
               </div>
               <button class="h3s-btn h3s-prev" id="h3sPrev" aria-label="Previous slide">&#8249;</button>
@@ -1062,7 +1083,7 @@
             <div class="hero-3d-slider" id="heroSlider2">
               <div class="h3s-track" id="h3sTrack2">
                 <div class="h3s-slide">
-                  <img src="IMG/windows/Flush casement/1.png" alt="Flush Casement Windows" loading="lazy">
+                  <img src="IMG/windows/Flush Casement/1.png" alt="Flush Casement Windows" loading="lazy">
                   <div class="h3s-label">Flush Casement Windows</div>
                 </div>
                 <div class="h3s-slide">
@@ -1074,11 +1095,15 @@
                   <div class="h3s-label">Aluminium Windows</div>
                 </div>
                 <div class="h3s-slide">
-                  <img src="IMG/door/upcv/2.jpeg" alt="uPVC Doors" loading="lazy">
+                  <img src="assets/images/products/single-upvc-2.jpg" alt="uPVC Doors" loading="lazy">
                   <div class="h3s-label">uPVC Doors</div>
                 </div>
                 <div class="h3s-slide">
-                  <img src="IMG/roofing/conservatories/2.jpeg" alt="Conservatories" loading="lazy">
+                  <img src="assets/images/products/patio-2.jpg" alt="Patio Doors" loading="lazy">
+                  <div class="h3s-label">Patio Doors</div>
+                </div>
+                <div class="h3s-slide">
+                  <img src="IMG/roofing/conservatory/2.jpeg" alt="Conservatories" loading="lazy">
                   <div class="h3s-label">Conservatories</div>
                 </div>
               </div>
@@ -1220,12 +1245,20 @@
                   <div class="h3s-label">Composite Doors</div>
                 </div>
                 <div class="h3s-slide">
-                  <img src="IMG/door/upcv/3.jpeg" alt="uPVC Doors" loading="lazy">
+                  <img src="assets/images/products/single-upvc-3.jpg" alt="uPVC Doors" loading="lazy">
                   <div class="h3s-label">uPVC Doors</div>
                 </div>
                 <div class="h3s-slide">
-                  <img src="IMG/roofing/conservatories/3.jpeg" alt="Conservatories" loading="lazy">
+                  <img src="assets/images/products/french-3.jpg" alt="French Doors" loading="lazy">
+                  <div class="h3s-label">French Doors</div>
+                </div>
+                <div class="h3s-slide">
+                  <img src="IMG/roofing/conservatory/3.jpeg" alt="Conservatories" loading="lazy">
                   <div class="h3s-label">Conservatories</div>
+                </div>
+                <div class="h3s-slide">
+                  <img src="images/fascia-gallery-2.jpg" alt="Fascia, Soffits &amp; Guttering" loading="lazy">
+                  <div class="h3s-label">Fascia &amp; Gutterings</div>
                 </div>
               </div>
               <button class="h3s-btn h3s-prev" id="h3sPrev4" aria-label="Previous">&#8249;</button>
@@ -1447,112 +1480,217 @@
   </section>
 
   <script>
-    /* ===== TESTIMONIALS LOADER ===== */
-    (function () {
-      var SERVICE_LABELS = {
-        'upvc-windows': 'uPVC Windows', 'aluminium-windows': 'Aluminium Windows',
-        'flush-casement': 'Flush Casement Windows', 'sliding-sash': 'Sliding Sash Windows',
-        'tilt-turn': 'Tilt & Turn Windows', 'french-casement': 'French Casement Windows',
-        'bay-bow': 'Bay & Bow Windows', 'heritage': 'Heritage Windows',
-        'timber': 'Timber Windows', 'roof-skylights': 'Roof Skylights',
-        'commercial-windows': 'Commercial Windows', 'bespoke-windows': 'Bespoke Windows',
-        'upvc-doors': 'uPVC Doors', 'composite-doors': 'Composite Doors',
-        'bifold-doors': 'Bifold Doors', 'conservatory': 'Conservatory',
-        'roof-lantern': 'Roof Lantern', 'clear-double': 'Clear Double Glazing',
-        'triple-glazing': 'Triple Glazing', 'low-e': 'Low-E Glass',
-        'toughened': 'Toughened Glass', 'laminated': 'Laminated Glass',
-        'acoustic': 'Acoustic Glass', 'solar-control': 'Solar Control Glass',
-        'obscure': 'Obscure Glass', 'frosted': 'Frosted Glass',
-        'georgian': 'Georgian Glass', 'leaded': 'Leaded Glass',
-        'tinted': 'Tinted Glass', 'fascia-guttering': 'Fascia & Guttering',
-        'repairs': 'Repair Service', 'other': 'General Service',
-        'General Service': 'General Service', '': 'Our Products'
-      };
+      /* ===== TESTIMONIALS LOADER ===== */
+      (function () {
+        var SERVICE_LABELS = {
+          'upvc-windows': 'uPVC Windows', 'aluminium-windows': 'Aluminium Windows',
+          'flush-casement': 'Flush Casement Windows', 'sliding-sash': 'Sliding Sash Windows',
+          'tilt-turn': 'Tilt & Turn Windows', 'french-casement': 'French Casement Windows',
+          'bay-bow': 'Bay & Bow Windows', 'heritage': 'Heritage Windows',
+          'timber': 'Timber Windows', 'roof-skylights': 'Roof Skylights',
+          'commercial-windows': 'Commercial Windows', 'bespoke-windows': 'Bespoke Windows',
+          'upvc-doors': 'uPVC Doors', 'composite-doors': 'Composite Doors',
+          'bifold-doors': 'Bifold Doors', 'conservatory': 'Conservatory',
+          'roof-lantern': 'Roof Lantern', 'clear-double': 'Clear Double Glazing',
+          'triple-glazing': 'Triple Glazing', 'low-e': 'Low-E Glass',
+          'toughened': 'Toughened Glass', 'laminated': 'Laminated Glass',
+          'acoustic': 'Acoustic Glass', 'solar-control': 'Solar Control Glass',
+          'obscure': 'Obscure Glass', 'frosted': 'Frosted Glass',
+          'georgian': 'Georgian Glass', 'leaded': 'Leaded Glass',
+          'tinted': 'Tinted Glass', 'fascia-guttering': 'Fascia & Guttering',
+          'repairs': 'Repair Service', 'other': 'General Service',
+          'General Service': 'General Service', '': 'Our Products'
+        };
 
-      function stars(n) {
-        var s = '';
-        for (var i = 1; i <= 5; i++) s += i <= n ? '★' : '☆';
-        return s;
-      }
-
-      function recommend(val) {
-        if (val === 'yes') return '<span style="color:#4ade80;font-size:0.78rem;">👍 Would recommend</span>';
-        if (val === 'maybe') return '<span style="color:#facc15;font-size:0.78rem;">🤔 Maybe recommend</span>';
-        if (val === 'no') return '<span style="color:#f87171;font-size:0.78rem;">👎 Not sure</span>';
-        return '';
-      }
-
-      function avatarLetter(svc) {
-        return (SERVICE_LABELS[svc] || svc || 'C').charAt(0).toUpperCase();
-      }
-
-      function avatarColor(id) {
-        var colors = ['#D6B36A', '#7C9ED9', '#78C07A', '#E07C7C', '#B07CCC', '#5BC4D4'];
-        return colors[id % colors.length];
-      }
-
-      function render() {
-        var grid = document.getElementById('testi-grid');
-        var empty = document.getElementById('testi-empty');
-        var cta = document.getElementById('testi-cta');
-        var summ = document.getElementById('testi-summary');
-        if (!grid) return;
-
-        var items = [];
-        try { items = JSON.parse(localStorage.getItem('patel_feedbacks') || '[]'); } catch (e) { }
-
-        if (!items.length) {
-          empty.style.display = 'block';
-          grid.style.display = 'none';
-          return;
+        function stars(n) {
+          var s = '';
+          for (var i = 1; i <= 5; i++) s += i <= n ? '★' : '☆';
+          return s;
         }
 
-        empty.style.display = 'none';
-        grid.style.display = 'grid';
-        cta.style.display = 'block';
-        summ.style.display = 'flex';
+        function recommend(val) {
+          if (val === 'yes') return '<span style="color:#4ade80;font-size:0.78rem;">👍 Would recommend</span>';
+          if (val === 'maybe') return '<span style="color:#facc15;font-size:0.78rem;">🤔 Maybe recommend</span>';
+          if (val === 'no') return '<span style="color:#f87171;font-size:0.78rem;">👎 Not sure</span>';
+          return '';
+        }
 
-        // Summary
-        var total = items.length;
-        var avg = items.reduce(function (a, b) { return a + (b.rating || 0); }, 0) / total;
-        document.getElementById('total-count').textContent = total;
-        document.getElementById('avg-score').textContent = avg.toFixed(1);
-        document.getElementById('avg-stars').textContent = stars(Math.round(avg));
+        function avatarLetter(svc) {
+          return (SERVICE_LABELS[svc] || svc || 'C').charAt(0).toUpperCase();
+        }
 
-        // Cards (max 6 on homepage)
-        var show = items.slice(0, 6);
-        grid.innerHTML = show.map(function (item, idx) {
-          var svcLabel = SERVICE_LABELS[item.product] || item.product || 'Our Products';
-          var col = avatarColor(idx);
-          var letter = avatarLetter(item.product);
-          var msg = item.message ? item.message : '';
-          var shortMsg = msg.length > 160 ? msg.substring(0, 157) + '…' : msg;
+        function avatarColor(id) {
+          var colors = ['#D6B36A', '#7C9ED9', '#78C07A', '#E07C7C', '#B07CCC', '#5BC4D4'];
+          return colors[id % colors.length];
+        }
 
-          return '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(214,179,106,0.18);border-radius:16px;padding:28px 24px;position:relative;overflow:hidden;transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.borderColor=\'rgba(214,179,106,0.5)\';this.style.transform=\'translateY(-4px)\';this.style.boxShadow=\'0 12px 36px rgba(0,0,0,0.35)\'" onmouseout="this.style.borderColor=\'rgba(214,179,106,0.18)\';this.style.transform=\'\';this.style.boxShadow=\'\'">'
-            + '<div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,' + col + ',transparent);"></div>'
-            + '<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">'
-            + '<div style="width:46px;height:46px;border-radius:50%;background:' + col + '22;border:2px solid ' + col + ';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:' + col + ';flex-shrink:0;">' + letter + '</div>'
-            + '<div>'
-            + '<div style="color:#fff;font-weight:700;font-size:0.95rem;">' + svcLabel + '</div>'
-            + '<div style="color:rgba(200,210,230,0.5);font-size:0.76rem;margin-top:2px;">' + (item.date || '') + '</div>'
-            + '</div>'
-            + '<div style="margin-left:auto;color:#D6B36A;font-size:1rem;letter-spacing:1px;">' + stars(item.rating) + '</div>'
-            + '</div>'
-            + (shortMsg ? '<p style="color:rgba(200,215,235,0.8);font-size:0.9rem;line-height:1.65;margin:0 0 14px;font-style:italic;">"' + shortMsg.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '"</p>' : '')
-            + (item.recommend ? '<div>' + recommend(item.recommend) + '</div>' : '')
-            + '</div>';
-        }).join('');
-      }
+        function render() {
+          var grid = document.getElementById('testi-grid');
+          var empty = document.getElementById('testi-empty');
+          var cta = document.getElementById('testi-cta');
+          var summ = document.getElementById('testi-summary');
+          if (!grid) return;
 
-      // Run on load + listen for storage changes (cross-tab)
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', render);
-      } else {
-        render();
-      }
-      window.addEventListener('storage', render);
-    })();
+          var items = [];
+          try { items = JSON.parse(localStorage.getItem('patel_feedbacks') || '[]'); } catch (e) { }
+
+          if (!items.length) {
+            empty.style.display = 'block';
+            grid.style.display = 'none';
+            return;
+          }
+
+          empty.style.display = 'none';
+          grid.style.display = 'grid';
+          cta.style.display = 'block';
+          summ.style.display = 'flex';
+
+          // Summary
+          var total = items.length;
+          var avg = items.reduce(function (a, b) { return a + (b.rating || 0); }, 0) / total;
+          document.getElementById('total-count').textContent = total;
+          document.getElementById('avg-score').textContent = avg.toFixed(1);
+          document.getElementById('avg-stars').textContent = stars(Math.round(avg));
+
+          // Cards (max 6 on homepage)
+          var show = items.slice(0, 6);
+          grid.innerHTML = show.map(function (item, idx) {
+            var svcLabel = SERVICE_LABELS[item.product] || item.product || 'Our Products';
+            var col = avatarColor(idx);
+            var letter = avatarLetter(item.product);
+            var msg = item.message ? item.message : '';
+            var shortMsg = msg.length > 160 ? msg.substring(0, 157) + '…' : msg;
+
+            return '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(214,179,106,0.18);border-radius:16px;padding:28px 24px;position:relative;overflow:hidden;transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.borderColor=\'rgba(214,179,106,0.5)\';this.style.transform=\'translateY(-4px)\';this.style.boxShadow=\'0 12px 36px rgba(0,0,0,0.35)\'" onmouseout="this.style.borderColor=\'rgba(214,179,106,0.18)\';this.style.transform=\'\';this.style.boxShadow=\'\'">'
+              + '<div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,' + col + ',transparent);"></div>'
+              + '<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">'
+              + '<div style="width:46px;height:46px;border-radius:50%;background:' + col + '22;border:2px solid ' + col + ';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:' + col + ';flex-shrink:0;">' + letter + '</div>'
+              + '<div>'
+              + '<div style="color:#fff;font-weight:700;font-size:0.95rem;">' + svcLabel + '</div>'
+              + '<div style="color:rgba(200,210,230,0.5);font-size:0.76rem;margin-top:2px;">' + (item.date || '') + '</div>'
+              + '</div>'
+              + '<div style="margin-left:auto;color:#D6B36A;font-size:1rem;letter-spacing:1px;">' + stars(item.rating) + '</div>'
+              + '</div>'
+              + (shortMsg ? '<p style="color:rgba(200,215,235,0.8);font-size:0.9rem;line-height:1.65;margin:0 0 14px;font-style:italic;">"' + shortMsg.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '"</p>' : '')
+              + (item.recommend ? '<div>' + recommend(item.recommend) + '</div>' : '')
+              + '</div>';
+          }).join('');
+        }
+
+        // Run on load + listen for storage changes (cross-tab)
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', render);
+        } else {
+          render();
+        }
+        window.addEventListener('storage', render);
+      })();
   </script>
+
+  <!-- ===== CUSTOMER INQUIRIES & PRODUCT FILTER SECTION ===== -->
+  <section id="inquiries-section"
+    style="padding:90px 0 85px; background:linear-gradient(180deg,#0d1835 0%,#080f20 100%); border-top:1px solid rgba(214,179,106,0.12); position:relative; overflow:hidden;">
+    <div
+      style="position:absolute;top:-70px;right:-70px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(214,179,106,0.06) 0%,transparent 70%);pointer-events:none;">
+    </div>
+    <div class="container" style="position:relative;z-index:1;">
+
+      <!-- Header -->
+      <div style="text-align:center;margin-bottom:44px;">
+        <span
+          style="display:inline-block;background:rgba(214,179,106,0.12);border:1px solid rgba(214,179,106,0.3);color:#D6B36A;font-size:0.78rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:6px 18px;border-radius:20px;margin-bottom:16px;">Customer
+          Inquiries</span>
+        <h2
+          style="font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,4vw,2.7rem);font-weight:800;color:#fff;margin:0 0 12px;">
+          All Product <span style="color:#D6B36A;">Inquiries</span></h2>
+        <p style="color:rgba(200,210,230,0.68);font-size:0.98rem;max-width:560px;margin:0 auto;">Select any product
+          below to view how many inquiries have been submitted and inspect inquiry details.</p>
+      </div>
+
+      <!-- Filter + Live Counters Bar -->
+      <div
+        style="background:rgba(255,255,255,0.03);border:1px solid rgba(214,179,106,0.22);border-radius:16px;padding:22px 24px;margin-bottom:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;">
+        <div style="flex:1 1 280px;min-width:220px;">
+          <label for="inqFilterProduct"
+            style="display:block;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#D6B36A;margin-bottom:8px;">Filter
+            by Product</label>
+          <select id="inqFilterProduct"
+            style="width:100%;max-width:360px;background:#0f1938;border:1px solid rgba(214,179,106,0.35);border-radius:10px;color:#fff;padding:11px 14px;font-size:0.92rem;font-family:inherit;outline:none;cursor:pointer;">
+            <option value="ALL">All Products</option>
+            <optgroup label="Windows">
+              <option value="uPVC Windows">uPVC Windows</option>
+              <option value="Aluminium Windows">Aluminium Windows</option>
+              <option value="Timber Windows">Timber Windows</option>
+              <option value="Flush Casement Windows">Flush Casement Windows</option>
+              <option value="Tilt &amp; Turn Windows">Tilt &amp; Turn Windows</option>
+              <option value="Bay &amp; Bow Windows">Bay &amp; Bow Windows</option>
+            </optgroup>
+            <optgroup label="Doors">
+              <option value="Composite Doors">Composite Doors</option>
+              <option value="uPVC Doors">uPVC Doors</option>
+              <option value="Bifold Doors">Bifold Doors</option>
+              <option value="French Doors">French Doors</option>
+              <option value="Patio Doors">Patio Doors</option>
+              <option value="Aluminium Doors">Aluminium Doors</option>
+            </optgroup>
+            <optgroup label="Conservatories &amp; Roofing">
+              <option value="Conservatories">Conservatories</option>
+              <option value="Roof Lanterns">Roof Lanterns</option>
+              <option value="Orangeries">Orangeries</option>
+            </optgroup>
+            <optgroup label="Glass">
+              <option value="Double Glazing">Double Glazing</option>
+              <option value="Triple Glazing">Triple Glazing</option>
+              <option value="Patterned Glass">Patterned Glass</option>
+            </optgroup>
+            <optgroup label="Fascia &amp; Gutterings">
+              <option value="Fascia Boards">Fascia Boards</option>
+              <option value="Guttering">Guttering</option>
+              <option value="Soffits">Soffits</option>
+            </optgroup>
+            <optgroup label="Other">
+              <option value="General Inquiry">General Inquiry</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+          <div style="text-align:center;min-width:110px;">
+            <div id="inq-filtered-count"
+              style="font-family:'Outfit',sans-serif;font-size:2.4rem;font-weight:800;color:#D6B36A;line-height:1;">0
+            </div>
+            <div id="inq-filtered-label"
+              style="color:rgba(200,210,230,0.72);font-size:0.78rem;margin-top:4px;font-weight:600;">All Products
+              Inquiries</div>
+          </div>
+          <div style="width:1px;height:46px;background:rgba(214,179,106,0.2);"></div>
+          <div style="text-align:center;min-width:95px;">
+            <div id="inq-total-count"
+              style="font-family:'Outfit',sans-serif;font-size:2.4rem;font-weight:800;color:#fff;line-height:1;">0</div>
+            <div style="color:rgba(200,210,230,0.55);font-size:0.78rem;margin-top:4px;">Total Inquiries</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Per-product clickable summary chips -->
+      <div id="inq-product-breakdown" style="display:none;flex-wrap:wrap;gap:10px;margin-bottom:28px;"></div>
+
+      <!-- Inquiry Cards Grid -->
+      <div id="inq-cards-grid" style="display:none;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;">
+      </div>
+
+      <!-- Empty State -->
+      <div id="inq-empty-state"
+        style="text-align:center;padding:50px 20px;background:rgba(255,255,255,0.02);border:1px dashed rgba(214,179,106,0.22);border-radius:16px;">
+        <div style="font-size:2.4rem;margin-bottom:12px;">&#128233;</div>
+        <h3 id="inq-empty-title" style="color:rgba(255,255,255,0.8);font-size:1.15rem;font-weight:700;margin:0 0 8px;">
+          No Inquiries Yet</h3>
+        <p style="color:rgba(200,210,230,0.5);font-size:0.9rem;margin:0;">Submit an inquiry anytime — it is sent
+          directly to patelwindowsdoor@gmail.com and listed here.</p>
+      </div>
+
+    </div>
+  </section>
   <!-- ================= SITE FOOTER ================= -->
   <footer class="site-footer">
     <div class="container">
@@ -1925,75 +2063,75 @@
   </style>
 
   <script>
-    (function () {
-      var doorOverlay = document.getElementById('fab-door-overlay');
-      var trigger = document.getElementById('fabTrigger');
-      var options = document.getElementById('fab-options');
-      var logoIco = document.getElementById('fabLogoIcon');
-      var closeIco = document.getElementById('fabCloseIcon');
-      if (!trigger || !doorOverlay) return;
+      (function () {
+        var doorOverlay = document.getElementById('fab-door-overlay');
+        var trigger = document.getElementById('fabTrigger');
+        var options = document.getElementById('fab-options');
+        var logoIco = document.getElementById('fabLogoIcon');
+        var closeIco = document.getElementById('fabCloseIcon');
+        if (!trigger || !doorOverlay) return;
 
-      var isOpen = false;
-      var isAnimating = false;
+        var isOpen = false;
+        var isAnimating = false;
 
-      function showDoorIntroThenOpen() {
-        if (isAnimating) return;
-        isAnimating = true;
+        function showDoorIntroThenOpen() {
+          if (isAnimating) return;
+          isAnimating = true;
 
-        doorOverlay.classList.remove('pt-active', 'pt-open', 'fab-door-fadeout');
-        doorOverlay.style.display = 'flex';
-        void doorOverlay.offsetWidth;
+          doorOverlay.classList.remove('pt-active', 'pt-open', 'fab-door-fadeout');
+          doorOverlay.style.display = 'flex';
+          void doorOverlay.offsetWidth;
 
-        requestAnimationFrame(function () {
           requestAnimationFrame(function () {
-            doorOverlay.classList.add('pt-active');
-            setTimeout(function () {
-              doorOverlay.classList.add('pt-open');
-            }, 250);
+            requestAnimationFrame(function () {
+              doorOverlay.classList.add('pt-active');
+              setTimeout(function () {
+                doorOverlay.classList.add('pt-open');
+              }, 250);
 
-            setTimeout(function () {
-              doorOverlay.classList.add('fab-door-fadeout');
-              isOpen = true;
-              options.classList.add('open');
-              trigger.classList.add('active');
-              trigger.setAttribute('aria-expanded', 'true');
-              if (logoIco) logoIco.style.display = 'none';
-              if (closeIco) closeIco.style.display = 'block';
-            }, 2100);
+              setTimeout(function () {
+                doorOverlay.classList.add('fab-door-fadeout');
+                isOpen = true;
+                options.classList.add('open');
+                trigger.classList.add('active');
+                trigger.setAttribute('aria-expanded', 'true');
+                if (logoIco) logoIco.style.display = 'none';
+                if (closeIco) closeIco.style.display = 'block';
+              }, 2100);
 
-            setTimeout(function () {
-              doorOverlay.style.display = 'none';
-              doorOverlay.classList.remove('pt-active', 'pt-open', 'fab-door-fadeout');
-              isAnimating = false;
-            }, 2750);
+              setTimeout(function () {
+                doorOverlay.style.display = 'none';
+                doorOverlay.classList.remove('pt-active', 'pt-open', 'fab-door-fadeout');
+                isAnimating = false;
+              }, 2750);
+            });
           });
+        }
+
+        function closeOptions() {
+          isOpen = false;
+          options.classList.remove('open');
+          trigger.classList.remove('active');
+          trigger.setAttribute('aria-expanded', 'false');
+          if (logoIco) logoIco.style.display = 'block';
+          if (closeIco) closeIco.style.display = 'none';
+        }
+
+        trigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (isAnimating) return;
+          if (isOpen) { closeOptions(); }
+          else { showDoorIntroThenOpen(); }
         });
-      }
 
-      function closeOptions() {
-        isOpen = false;
-        options.classList.remove('open');
-        trigger.classList.remove('active');
-        trigger.setAttribute('aria-expanded', 'false');
-        if (logoIco) logoIco.style.display = 'block';
-        if (closeIco) closeIco.style.display = 'none';
-      }
-
-      trigger.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (isAnimating) return;
-        if (isOpen) { closeOptions(); }
-        else { showDoorIntroThenOpen(); }
-      });
-
-      // Close on outside click
-      document.addEventListener('click', function (e) {
-        if (isOpen && !document.getElementById('fabGroup').contains(e.target)) closeOptions();
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && isOpen) closeOptions();
-      });
-    })();
+        // Close on outside click
+        document.addEventListener('click', function (e) {
+          if (isOpen && !document.getElementById('fabGroup').contains(e.target)) closeOptions();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && isOpen) closeOptions();
+        });
+      })();
   </script>
 
   <!-- ================= QUOTE REQUEST MODAL ================= -->
@@ -2101,71 +2239,71 @@
 
   <!-- 3D Hero Slider JS -->
   <script>
-    (function () {
-      function initSlider(sliderId, trackId, prevId, nextId, dotsId) {
-        var slider = document.getElementById(sliderId);
-        if (!slider) return;
-        var track = document.getElementById(trackId);
-        if (!track) return;
-        var slides = track.querySelectorAll('.h3s-slide');
-        var dotsWrap = document.getElementById(dotsId);
-        var prevBtn = document.getElementById(prevId);
-        var nextBtn = document.getElementById(nextId);
-        if (!slides.length || !dotsWrap) return;
-        var current = 0;
-        var total = slides.length;
-        var autoTimer;
+      (function () {
+        function initSlider(sliderId, trackId, prevId, nextId, dotsId) {
+          var slider = document.getElementById(sliderId);
+          if (!slider) return;
+          var track = document.getElementById(trackId);
+          if (!track) return;
+          var slides = track.querySelectorAll('.h3s-slide');
+          var dotsWrap = document.getElementById(dotsId);
+          var prevBtn = document.getElementById(prevId);
+          var nextBtn = document.getElementById(nextId);
+          if (!slides.length || !dotsWrap) return;
+          var current = 0;
+          var total = slides.length;
+          var autoTimer;
 
-        for (var i = 0; i < total; i++) {
-          var d = document.createElement('button');
-          d.className = 'h3s-dot';
-          d.setAttribute('aria-label', 'Slide ' + (i + 1));
-          d.dataset.idx = i;
-          (function (idx) { d.addEventListener('click', function () { goTo(idx); resetAuto(); }); })(i);
-          dotsWrap.appendChild(d);
+          for (var i = 0; i < total; i++) {
+            var d = document.createElement('button');
+            d.className = 'h3s-dot';
+            d.setAttribute('aria-label', 'Slide ' + (i + 1));
+            d.dataset.idx = i;
+            (function (idx) { d.addEventListener('click', function () { goTo(idx); resetAuto(); }); })(i);
+            dotsWrap.appendChild(d);
+          }
+          var dots = dotsWrap.querySelectorAll('.h3s-dot');
+
+          function goTo(n) {
+            var prev = current;
+            current = (n + total) % total;
+            slides[prev].classList.remove('h3s-active');
+            slides[prev].classList.add(current > prev ? 'h3s-exit-left' : 'h3s-exit-right');
+            setTimeout(function () { slides[prev].classList.remove('h3s-exit-left', 'h3s-exit-right'); }, 700);
+            slides[current].classList.add(current > prev ? 'h3s-enter-right' : 'h3s-enter-left');
+            setTimeout(function () {
+              slides[current].classList.remove('h3s-enter-right', 'h3s-enter-left');
+              slides[current].classList.add('h3s-active');
+            }, 30);
+            dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
+          }
+
+          function resetAuto() {
+            clearInterval(autoTimer);
+            autoTimer = setInterval(function () { goTo(current + 1); }, 4000);
+          }
+
+          if (prevBtn) prevBtn.addEventListener('click', function () { goTo(current - 1); resetAuto(); });
+          if (nextBtn) nextBtn.addEventListener('click', function () { goTo(current + 1); resetAuto(); });
+
+          var startX = 0;
+          slider.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+          slider.addEventListener('touchend', function (e) {
+            var diff = startX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 40) { goTo(diff > 0 ? current + 1 : current - 1); resetAuto(); }
+          });
+
+          slides[0].classList.add('h3s-active');
+          if (dots[0]) dots[0].classList.add('active');
+          resetAuto();
         }
-        var dots = dotsWrap.querySelectorAll('.h3s-dot');
 
-        function goTo(n) {
-          var prev = current;
-          current = (n + total) % total;
-          slides[prev].classList.remove('h3s-active');
-          slides[prev].classList.add(current > prev ? 'h3s-exit-left' : 'h3s-exit-right');
-          setTimeout(function () { slides[prev].classList.remove('h3s-exit-left', 'h3s-exit-right'); }, 700);
-          slides[current].classList.add(current > prev ? 'h3s-enter-right' : 'h3s-enter-left');
-          setTimeout(function () {
-            slides[current].classList.remove('h3s-enter-right', 'h3s-enter-left');
-            slides[current].classList.add('h3s-active');
-          }, 30);
-          dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
-        }
-
-        function resetAuto() {
-          clearInterval(autoTimer);
-          autoTimer = setInterval(function () { goTo(current + 1); }, 4000);
-        }
-
-        if (prevBtn) prevBtn.addEventListener('click', function () { goTo(current - 1); resetAuto(); });
-        if (nextBtn) nextBtn.addEventListener('click', function () { goTo(current + 1); resetAuto(); });
-
-        var startX = 0;
-        slider.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
-        slider.addEventListener('touchend', function (e) {
-          var diff = startX - e.changedTouches[0].clientX;
-          if (Math.abs(diff) > 40) { goTo(diff > 0 ? current + 1 : current - 1); resetAuto(); }
-        });
-
-        slides[0].classList.add('h3s-active');
-        if (dots[0]) dots[0].classList.add('active');
-        resetAuto();
-      }
-
-      // Init all 4 sliders with offset timing
-      initSlider('hero3dSlider', 'h3sTrack', 'h3sPrev', 'h3sNext', 'h3sDots');
-      setTimeout(function () { initSlider('heroSlider2', 'h3sTrack2', 'h3sPrev2', 'h3sNext2', 'h3sDots2'); }, 1300);
-      setTimeout(function () { initSlider('heroSlider3', 'h3sTrack3', 'h3sPrev3', 'h3sNext3', 'h3sDots3'); }, 2600);
-      setTimeout(function () { initSlider('heroSlider4', 'h3sTrack4', 'h3sPrev4', 'h3sNext4', 'h3sDots4'); }, 800);
-    })();
+        // Init all 4 sliders with offset timing
+        initSlider('hero3dSlider', 'h3sTrack', 'h3sPrev', 'h3sNext', 'h3sDots');
+        setTimeout(function () { initSlider('heroSlider2', 'h3sTrack2', 'h3sPrev2', 'h3sNext2', 'h3sDots2'); }, 1300);
+        setTimeout(function () { initSlider('heroSlider3', 'h3sTrack3', 'h3sPrev3', 'h3sNext3', 'h3sDots3'); }, 2600);
+        setTimeout(function () { initSlider('heroSlider4', 'h3sTrack4', 'h3sPrev4', 'h3sNext4', 'h3sDots4'); }, 800);
+      })();
   </script>
 
   <!-- * BUTTON SCROLL-REVEAL ANIMATION -->
@@ -2271,204 +2409,213 @@
   </style>
 
   <script>
-    (function () {
-      // Add btn-animate class to all .btn elements on the page (except navbar ones)
-      var allBtns = document.querySelectorAll('.btn:not(.mobile-quote-btn):not(.header-actions .btn)');
-      var delays = ['btn-delay-1', 'btn-delay-2', 'btn-delay-3', 'btn-delay-4'];
-      var groupMap = {};
+      (function () {
+        // Add btn-animate class to all .btn elements on the page (except navbar ones)
+        var allBtns = document.querySelectorAll('.btn:not(.mobile-quote-btn):not(.header-actions .btn)');
+        var delays = ['btn-delay-1', 'btn-delay-2', 'btn-delay-3', 'btn-delay-4'];
+        var groupMap = {};
 
-      allBtns.forEach(function (btn) {
-        btn.classList.add('btn-animate');
-        btn.style.position = btn.style.position || 'relative';
-        btn.style.overflow = 'hidden';
+        allBtns.forEach(function (btn) {
+          btn.classList.add('btn-animate');
+          btn.style.position = btn.style.position || 'relative';
+          btn.style.overflow = 'hidden';
 
-        // Group buttons by their parent section for stagger
-        var section = btn.closest('section') || btn.closest('div');
-        var key = section ? (section.id || section.className.slice(0, 30)) : 'root';
-        if (!groupMap[key]) groupMap[key] = [];
-        groupMap[key].push(btn);
-      });
-
-      // Apply stagger delays within groups
-      Object.keys(groupMap).forEach(function (key) {
-        groupMap[key].forEach(function (btn, i) {
-          btn.classList.add(delays[i % delays.length]);
+          // Group buttons by their parent section for stagger
+          var section = btn.closest('section') || btn.closest('div');
+          var key = section ? (section.id || section.className.slice(0, 30)) : 'root';
+          if (!groupMap[key]) groupMap[key] = [];
+          groupMap[key].push(btn);
         });
-      });
 
-      // IntersectionObserver -- trigger when button enters viewport
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('btn-revealed');
-            observer.unobserve(entry.target);
-          }
+        // Apply stagger delays within groups
+        Object.keys(groupMap).forEach(function (key) {
+          groupMap[key].forEach(function (btn, i) {
+            btn.classList.add(delays[i % delays.length]);
+          });
         });
-      }, {
-        threshold: 0.15,
-        rootMargin: '0px 0px -30px 0px'
-      });
 
-      allBtns.forEach(function (btn) {
-        observer.observe(btn);
-      });
-    })();
+        // IntersectionObserver -- trigger when button enters viewport
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('btn-revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.15,
+          rootMargin: '0px 0px -30px 0px'
+        });
+
+        allBtns.forEach(function (btn) {
+          observer.observe(btn);
+        });
+      })();
   </script>
 
 
   <script id="mobile-nav-js">
-    /* ===== MOBILE NAV TOGGLE ===== */
-    (function () {
-      var toggle = document.getElementById('mobile-toggle');
-      var navMenu = document.querySelector('.nav-menu');
-      var mobileNavClose = document.getElementById('mobile-nav-close');
-      var body = document.body;
-      if (!toggle || !navMenu) return;
+      /* ===== MOBILE NAV TOGGLE ===== */
+      (function () {
+        var toggle = document.getElementById('mobile-toggle');
+        var navMenu = document.querySelector('.nav-menu');
+        var mobileNavClose = document.getElementById('mobile-nav-close');
+        var body = document.body;
+        if (!toggle || !navMenu) return;
 
-      // Remember original parent so we can restore on resize
-      var originalParent = navMenu.parentNode;
-      var originalNextSibling = navMenu.nextSibling;
+        // Remember original parent so we can restore on resize
+        var originalParent = navMenu.parentNode;
+        var originalNextSibling = navMenu.nextSibling;
 
-      function openNav() {
-        // Portal: move navMenu to body so it escapes header stacking context
-        if (navMenu.parentNode !== body) {
-          body.appendChild(navMenu);
-        }
-        navMenu.classList.add('open');
-        toggle.setAttribute('aria-expanded', 'true');
-        body.style.overflow = 'hidden';
-      }
-
-      function closeNav() {
-        navMenu.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        body.style.overflow = '';
-        // Restore to original position in header after animation ends
-        setTimeout(function () {
-          if (!navMenu.classList.contains('open') && navMenu.parentNode === body) {
-            originalParent.insertBefore(navMenu, originalNextSibling);
+        function openNav() {
+          // Portal: move navMenu to body so it escapes header stacking context
+          if (navMenu.parentNode !== body) {
+            body.appendChild(navMenu);
           }
-        }, 400);
-      }
+          navMenu.classList.add('open');
+          toggle.setAttribute('aria-expanded', 'true');
+          body.style.overflow = 'hidden';
+        }
 
-      // Use capture phase so we fire BEFORE page-transition script
-      toggle.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (navMenu.classList.contains('open')) { closeNav(); } else { openNav(); }
-      }, true);
+        function closeNav() {
+          navMenu.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          body.style.overflow = '';
+          // Restore to original position in header after animation ends
+          setTimeout(function () {
+            if (!navMenu.classList.contains('open') && navMenu.parentNode === body) {
+              originalParent.insertBefore(navMenu, originalNextSibling);
+            }
+          }, 400);
+        }
 
-      // Mobile close (X) button
-      if (mobileNavClose) {
-        mobileNavClose.addEventListener('click', function (e) {
+        // Use capture phase so we fire BEFORE page-transition script
+        toggle.addEventListener('click', function (e) {
           e.preventDefault();
           e.stopPropagation();
-          closeNav();
+          if (navMenu.classList.contains('open')) { closeNav(); } else { openNav(); }
         }, true);
-      }
 
-      // Dropdown expand/collapse on mobile tap
-      navMenu.querySelectorAll('.nav-dropdown > .nav-link').forEach(function (link) {
-        link.addEventListener('click', function (e) {
-          if (window.innerWidth > 992) return;
-          e.preventDefault();
-          e.stopPropagation();
-          var parent = link.closest('.nav-dropdown');
-          var isOpen = parent.classList.contains('open');
-          navMenu.querySelectorAll('.nav-dropdown').forEach(function (d) { d.classList.remove('open'); });
-          if (!isOpen) parent.classList.add('open');
-        }, true);
-      });
+        // Mobile close (X) button
+        if (mobileNavClose) {
+          mobileNavClose.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeNav();
+          }, true);
+        }
 
-      // Plain nav links (Home, Fascia) — close menu after click
-      navMenu.querySelectorAll('a.nav-link:not(.nav-dropdown > .nav-link)').forEach(function (link) {
-        link.addEventListener('click', function () {
-          if (window.innerWidth <= 992) closeNav();
+        // Dropdown expand/collapse on mobile tap
+        navMenu.querySelectorAll('.nav-dropdown > .nav-link').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            if (window.innerWidth > 992) return;
+            e.preventDefault();
+            e.stopPropagation();
+            var parent = link.closest('.nav-dropdown');
+            var isOpen = parent.classList.contains('open');
+            navMenu.querySelectorAll('.nav-dropdown').forEach(function (d) { d.classList.remove('open'); });
+            if (!isOpen) parent.classList.add('open');
+          }, true);
         });
-      });
 
-      // Close on dropdown item click
-      navMenu.querySelectorAll('.nav-dropdown-item').forEach(function (item) {
-        item.addEventListener('click', function () { closeNav(); });
-      });
+        // Plain nav links (Home, Fascia) — close menu after click
+        navMenu.querySelectorAll('a.nav-link:not(.nav-dropdown > .nav-link)').forEach(function (link) {
+          link.addEventListener('click', function () {
+            if (window.innerWidth <= 992) closeNav();
+          });
+        });
 
-      // Close on outside click
-      document.addEventListener('click', function (e) {
-        if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && e.target !== toggle && !toggle.contains(e.target)) {
-          closeNav();
-        }
-      });
+        // Close on dropdown item click
+        navMenu.querySelectorAll('.nav-dropdown-item').forEach(function (item) {
+          item.addEventListener('click', function () { closeNav(); });
+        });
 
-      // Escape key
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && navMenu.classList.contains('open')) closeNav();
-      });
-
-      // Resize to desktop — close menu and restore position
-      window.addEventListener('resize', function () {
-        if (window.innerWidth > 992) {
-          closeNav();
-          // Immediately restore to header
-          if (navMenu.parentNode === body) {
-            originalParent.insertBefore(navMenu, originalNextSibling);
+        // Close on outside click
+        document.addEventListener('click', function (e) {
+          if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && e.target !== toggle && !toggle.contains(e.target)) {
+            closeNav();
           }
-        }
-      });
-    })();
+        });
+
+        // Escape key
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && navMenu.classList.contains('open')) closeNav();
+        });
+
+        // Resize to desktop — close menu and restore position
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 992) {
+            closeNav();
+            // Immediately restore to header
+            if (navMenu.parentNode === body) {
+              originalParent.insertBefore(navMenu, originalNextSibling);
+            }
+          }
+        });
+      })();
   </script>
 
   <script id="page-transition-js">
-    /* ===== PAGE TRANSITION - door opens on nav click ===== */
-    (function () {
-      var pt = document.getElementById('page-transition');
-      if (!pt) return;
+      /* ===== PAGE TRANSITION - door opens on nav click ===== */
+      (function () {
+        var pt = document.getElementById('page-transition');
+        if (!pt) return;
 
-      var navigating = false;
+        var navigating = false;
 
-      function runTransition(href) {
-        if (navigating) return;
-        navigating = true;
+        window.addEventListener('pageshow', function () { navigating = false; });
+        function resetTransition() {
+          navigating = false;
+          pt.style.display = 'none';
+          pt.classList.remove('pt-active', 'pt-open');
+        }
+        window.addEventListener('pageshow', resetTransition);
+        document.addEventListener('patel:reset-nav', resetTransition);
+        function runTransition(href) {
+          if (navigating) return;
+          navigating = true;
+          document.dispatchEvent(new CustomEvent("patel:navigating"));
 
-        var _nm = document.querySelector('.nav-menu'); if (_nm && _nm.classList.contains('open')) { _nm.classList.remove('open'); } pt.style.display = 'flex';
+          var _nm = document.querySelector('.nav-menu'); if (_nm && _nm.classList.contains('open')) { _nm.classList.remove('open'); } pt.style.display = 'flex';
 
-        requestAnimationFrame(function () {
           requestAnimationFrame(function () {
-            pt.classList.add('pt-active');
-            setTimeout(function () {
-              pt.classList.add('pt-open');
+            requestAnimationFrame(function () {
+              pt.classList.add('pt-active');
               setTimeout(function () {
-                if (href === 'index.html' || href.endsWith('/index.html') || href.endsWith('/')) {
-                  sessionStorage.setItem('pt_navigated', '1');
-                }
-                window.location.href = href;
-              }, 1200);
-            }, 200);
+                pt.classList.add('pt-open');
+                setTimeout(function () {
+                  if (href === 'index.html' || href.endsWith('/index.html') || href.endsWith('/')) {
+                    sessionStorage.setItem('pt_navigated', '1');
+                  }
+                  if (history.state && history.state.patelOverlay) { window.location.replace(href); } else { window.location.href = href; }
+                }, 1200);
+              }, 200);
+            });
           });
+        }
+
+        var links = document.querySelectorAll(
+          'a[href].nav-link, a[href].nav-dropdown-item, ' +
+          'a[href].brand-logo, a[href].footer-link, ' +
+          'a[href][class*="btn"], a[href].mobile-quote-btn, ' +
+          'a[href].inq-open-btn'
+        );
+
+        links.forEach(function (el) {
+          var href = el.getAttribute('href');
+          if (!href || href.charAt(0) === '#' || href === '') return;
+          if (href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
+          if (href.indexOf('http') === 0 && href.indexOf(window.location.hostname) === -1) return;
+          el.addEventListener('click', function (e) {
+            if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+            // Skip dropdown parent nav-links only on mobile (<= 992px) so they open sub-menu
+            if (window.innerWidth <= 992 && el.closest('.nav-dropdown') && el.classList.contains('nav-link')) return;
+            e.preventDefault();
+            e.stopPropagation();
+            runTransition(href);
+          }, true);
         });
-      }
-
-      var links = document.querySelectorAll(
-        'a[href].nav-link, a[href].nav-dropdown-item, ' +
-        'a[href].brand-logo, a[href].footer-link, ' +
-        'a[href][class*="btn"], a[href].mobile-quote-btn, ' +
-        'a[href].inq-open-btn'
-      );
-
-      links.forEach(function (el) {
-        var href = el.getAttribute('href');
-        if (!href || href.charAt(0) === '#' || href === '') return;
-        if (href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
-        if (href.indexOf('http') === 0 && href.indexOf(window.location.hostname) === -1) return;
-        el.addEventListener('click', function (e) {
-          if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-          // Skip dropdown parent nav-links only on mobile (<= 992px) so they open sub-menu
-          if (window.innerWidth <= 992 && el.closest('.nav-dropdown') && el.classList.contains('nav-link')) return;
-          e.preventDefault();
-          e.stopPropagation();
-          runTransition(href);
-        }, true);
-      });
-    })();
+      })();
   </script>
 
 
@@ -2520,6 +2667,8 @@
               <option>Composite Doors</option>
               <option>uPVC Doors</option>
               <option>Bifold Doors</option>
+              <option>French Doors</option>
+              <option>Patio Doors</option>
               <option>Aluminium Doors</option>
             </optgroup>
             <optgroup label="Conservatories &amp; Roofing">
@@ -2773,59 +2922,10 @@
     }
   </style>
 
-  <script id="inquiry-modal-js">
-    (function () {
-      var modal = document.getElementById('inquiry-modal');
-      var form = document.getElementById('inquiryForm');
-      var success = document.getElementById('inqSuccess');
-      var closeBtn = document.getElementById('inqClose');
-      if (!modal) return;
-
-      function openModal() {
-        modal.style.display = 'flex';
-        requestAnimationFrame(function () {
-          modal.classList.add('inq-open');
-        });
-        document.body.style.overflow = 'hidden';
-      }
-      function closeModal() {
-        modal.classList.remove('inq-open');
-        setTimeout(function () { modal.style.display = 'none'; }, 300);
-        document.body.style.overflow = '';
-      }
-
-      // Open on all Inquiry buttons
-      document.querySelectorAll('.inq-open-btn').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-          e.preventDefault();
-          openModal();
-        });
-      });
-
-      closeBtn.addEventListener('click', closeModal);
-      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
-
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          // Basic validation
-          var name = document.getElementById('inqName').value.trim();
-          var phone = document.getElementById('inqPhone').value.trim();
-          var email = document.getElementById('inqEmail').value.trim();
-          if (!name || !phone || !email) {
-            alert('Please fill in Name, Phone and Email fields.');
-            return;
-          }
-          // Show success
-          form.style.display = 'none';
-          success.style.display = 'flex';
-        });
-      }
-    })();
-  </script>
+  <script src="js/inquiries.js" id="inquiry-modal-js"></script>
 
 
+  <script src="js/back-nav.js"></script>
 </body>
 
 </html>

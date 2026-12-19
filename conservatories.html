@@ -1219,7 +1219,13 @@
 
       var navigating = false;
 
-      window.addEventListener('pageshow', function () { navigating = false; });
+      function resetTransition() {
+        navigating = false;
+        pt.style.display = 'none';
+        pt.classList.remove('pt-active', 'pt-open');
+      }
+      window.addEventListener('pageshow', resetTransition);
+      document.addEventListener('patel:reset-nav', resetTransition);
       function runTransition(href) {
         if (navigating) return;
         navigating = true;
@@ -1317,6 +1323,8 @@
               <option>Composite Doors</option>
               <option>uPVC Doors</option>
               <option>Bifold Doors</option>
+              <option>French Doors</option>
+              <option>Patio Doors</option>
               <option>Aluminium Doors</option>
             </optgroup>
             <optgroup label="Conservatories &amp; Roofing">
@@ -1570,57 +1578,7 @@
     }
   </style>
 
-  <script id="inquiry-modal-js">
-    (function () {
-      var modal = document.getElementById('inquiry-modal');
-      var form = document.getElementById('inquiryForm');
-      var success = document.getElementById('inqSuccess');
-      var closeBtn = document.getElementById('inqClose');
-      if (!modal) return;
-
-      function openModal() {
-        modal.style.display = 'flex';
-        requestAnimationFrame(function () {
-          modal.classList.add('inq-open');
-        });
-        document.body.style.overflow = 'hidden';
-      }
-      function closeModal() {
-        modal.classList.remove('inq-open');
-        setTimeout(function () { modal.style.display = 'none'; }, 300);
-        document.body.style.overflow = '';
-      }
-
-      // Open on all Inquiry buttons
-      document.querySelectorAll('.inq-open-btn').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-          e.preventDefault();
-          openModal();
-        });
-      });
-
-      closeBtn.addEventListener('click', closeModal);
-      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
-
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          // Basic validation
-          var name = document.getElementById('inqName').value.trim();
-          var phone = document.getElementById('inqPhone').value.trim();
-          var email = document.getElementById('inqEmail').value.trim();
-          if (!name || !phone || !email) {
-            alert('Please fill in Name, Phone and Email fields.');
-            return;
-          }
-          // Show success
-          form.style.display = 'none';
-          success.style.display = 'flex';
-        });
-      }
-    })();
-  </script>
+  <script src="js/inquiries.js" id="inquiry-modal-js"></script>
 
 
   <script id="mobile-nav-js">

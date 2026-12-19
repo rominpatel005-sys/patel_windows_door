@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -565,45 +565,51 @@
     })();
   </script>
   <script id="page-transition-js">
-  /* ===== PAGE TRANSITION - door opens on link click ===== */
-  (function () {
-    var pt = document.getElementById('page-transition');
-    if (!pt) return;
-    var navigating = false;
+    /* ===== PAGE TRANSITION - door opens on link click ===== */
+    (function () {
+      var pt = document.getElementById('page-transition');
+      if (!pt) return;
+      var navigating = false;
 
-    window.addEventListener('pageshow', function () { navigating = false; });
-function runTransition(href) {
-      if (navigating) return;
-      navigating = true;
-      document.dispatchEvent(new CustomEvent("patel:navigating"));
-      pt.style.display = 'flex';
-      requestAnimationFrame(function () {
+      function resetTransition() {
+        navigating = false;
+        pt.style.display = 'none';
+        pt.classList.remove('pt-active', 'pt-open');
+      }
+      window.addEventListener('pageshow', resetTransition);
+      document.addEventListener('patel:reset-nav', resetTransition);
+
+      function runTransition(href) {
+        if (navigating) return;
+        navigating = true;
+        pt.style.display = 'flex';
         requestAnimationFrame(function () {
-          pt.classList.add('pt-active');
-          setTimeout(function () {
-            pt.classList.add('pt-open');
+          requestAnimationFrame(function () {
+            pt.classList.add('pt-active');
             setTimeout(function () {
-              if (href === 'index.html' || href.endsWith('/index.html') || href.endsWith('/')) {
-                sessionStorage.setItem('pt_navigated', '1');
-              }
-              if (history.state && history.state.patelOverlay) { window.location.replace(href); } else { window.location.href = href; }
-            }, 1200);
-          }, 200);
+              pt.classList.add('pt-open');
+              setTimeout(function () {
+                if (href === 'index.html' || href.endsWith('/index.html') || href.endsWith('/')) {
+                  sessionStorage.setItem('pt_navigated', '1');
+                }
+                window.location.href = href;
+              }, 1200);
+            }, 200);
+          });
         });
-      });
-    }
+      }
 
-    document.querySelectorAll('a[href].brand-logo, a[href="index.html"], a[href][class*="btn"]').forEach(function (el) {
-      var href = el.getAttribute('href');
-      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
-      el.addEventListener('click', function (e) {
-        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-        e.preventDefault();
-        e.stopPropagation();
-        runTransition(href);
-      }, true);
-    });
-  })();
+      document.querySelectorAll('a[href].brand-logo, a[href="index.html"], a[href][class*="btn"]').forEach(function (el) {
+        var href = el.getAttribute('href');
+        if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
+        el.addEventListener('click', function (e) {
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+          e.preventDefault();
+          e.stopPropagation();
+          runTransition(href);
+        }, true);
+      });
+    })();
   </script>
 
   <script src="js/back-nav.js"></script>

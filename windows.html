@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Windows | Patel Windows &amp; Doors Ltd</title>
-  <meta name="description" content="Explore our premium window range including uPVC, Aluminium, Flush Casement, Sliding Sash, Tilt and Turn and more." />
+  <meta name="description"
+    content="Explore our premium window range including uPVC, Aluminium, Flush Casement, Sliding Sash, Tilt and Turn and more." />
   <link rel="stylesheet" href="css/style.css" />
   <style>
     /* ===== WINDOWS PAGE STYLES ===== */
@@ -15,22 +17,37 @@
       position: relative;
       overflow: hidden;
     }
+
     .win-page-hero::before {
       content: '';
-      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-      background: radial-gradient(ellipse at 50% 0%, rgba(214,179,106,0.09) 0%, transparent 65%);
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(214, 179, 106, 0.09) 0%, transparent 65%);
       pointer-events: none;
     }
+
     .win-page-hero h1 {
       font-family: var(--font-heading);
       font-size: clamp(2.2rem, 4vw, 3.4rem);
-      font-weight: 800; color: #fff;
-      margin-bottom: 18px; line-height: 1.15;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 18px;
+      line-height: 1.15;
     }
-    .win-page-hero h1 span { color: var(--gold-primary); }
+
+    .win-page-hero h1 span {
+      color: var(--gold-primary);
+    }
+
     .win-page-hero p {
-      font-size: 1.08rem; color: var(--text-secondary);
-      max-width: 620px; margin: 0 auto; line-height: 1.7;
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.7;
     }
 
     /* Side nav tabs */
@@ -41,14 +58,16 @@
       min-height: 600px;
       background: #080d18;
     }
+
     .win-sidenav {
       background: #0A1230;
-      border-right: 1px solid rgba(214,179,106,0.12);
+      border-right: 1px solid rgba(214, 179, 106, 0.12);
       padding: 32px 0;
       position: sticky;
       top: 70px;
       height: fit-content;
     }
+
     .win-sidenav-title {
       font-size: 0.72rem;
       font-weight: 700;
@@ -56,15 +75,16 @@
       color: var(--gold-primary);
       text-transform: uppercase;
       padding: 0 20px 16px;
-      border-bottom: 1px solid rgba(214,179,106,0.1);
+      border-bottom: 1px solid rgba(214, 179, 106, 0.1);
       margin-bottom: 8px;
     }
+
     .win-sidenav-link {
       display: flex;
       align-items: center;
       gap: 10px;
       padding: 10px 20px;
-      color: rgba(255,255,255,0.65);
+      color: rgba(255, 255, 255, 0.65);
       font-size: 0.88rem;
       font-weight: 500;
       transition: all 0.2s;
@@ -72,21 +92,28 @@
       cursor: pointer;
       text-decoration: none;
     }
+
     .win-sidenav-link:hover,
     .win-sidenav-link.active {
       color: #fff;
-      background: rgba(214,179,106,0.07);
+      background: rgba(214, 179, 106, 0.07);
       border-left-color: var(--gold-primary);
     }
+
     .win-sidenav-link .sn-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 20px; height: 20px;
-      background: rgba(214,179,106,0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background: rgba(214, 179, 106, 0.12);
       border-radius: 5px;
-      font-size: 0.72rem; font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 700;
       color: var(--gold-primary);
       flex-shrink: 0;
     }
+
     .win-sidenav-link.active .sn-num {
       background: var(--gold-primary);
       color: #101B3D;
@@ -96,43 +123,71 @@
     .win-content {
       padding: 48px 40px;
     }
+
     .win-section {
       display: none;
       animation: fadeInSection 0.4s ease;
     }
+
     .win-section.active {
       display: block;
     }
+
     @keyframes fadeInSection {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .win-section-header {
-      display: flex; align-items: center; gap: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
       margin-bottom: 12px;
     }
+
     .win-section-icon {
-      width: 48px; height: 48px;
-      background: rgba(214,179,106,0.12);
-      border: 1px solid rgba(214,179,106,0.35);
+      width: 48px;
+      height: 48px;
+      background: rgba(214, 179, 106, 0.12);
+      border: 1px solid rgba(214, 179, 106, 0.35);
       border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem; flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
     }
+
     .win-section-title {
       font-family: var(--font-heading);
-      font-size: 1.9rem; font-weight: 800; color: #fff; margin: 0;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #fff;
+      margin: 0;
     }
-    .win-section-title span { color: var(--gold-primary); }
+
+    .win-section-title span {
+      color: var(--gold-primary);
+    }
+
     .win-section-desc {
       color: var(--text-secondary);
-      font-size: 1rem; line-height: 1.65;
-      max-width: 750px; margin-bottom: 36px;
+      font-size: 1rem;
+      line-height: 1.65;
+      max-width: 750px;
+      margin-bottom: 36px;
     }
+
     .win-section-divider {
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(214,179,106,0.3) 40%, rgba(214,179,106,0.3) 60%, transparent);
+      background: linear-gradient(90deg, transparent, rgba(214, 179, 106, 0.3) 40%, rgba(214, 179, 106, 0.3) 60%, transparent);
       margin-bottom: 36px;
     }
 
@@ -142,86 +197,177 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
     }
+
     .win-img-card {
       border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
       position: relative;
       aspect-ratio: 4/3;
-      border: 1px solid rgba(214,179,106,0.1);
+      border: 1px solid rgba(214, 179, 106, 0.1);
       transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
     }
+
     .win-img-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
-      border-color: rgba(214,179,106,0.4);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+      border-color: rgba(214, 179, 106, 0.4);
     }
+
     .win-img-card img {
-      width: 100%; height: 100%; object-fit: cover;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       transition: transform 0.4s;
     }
-    .win-img-card:hover img { transform: scale(1.05); }
-    .win-img-card .img-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(10,18,48,0.7) 0%, transparent 50%);
-      opacity: 0; transition: opacity 0.3s;
+
+    .win-img-card:hover img {
+      transform: scale(1.05);
     }
-    .win-img-card:hover .img-overlay { opacity: 1; }
+
+    .win-img-card .img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 18, 48, 0.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .win-img-card:hover .img-overlay {
+      opacity: 1;
+    }
 
     /* Coming soon placeholder */
     .win-coming-soon {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       min-height: 300px;
-      background: rgba(255,255,255,0.03);
-      border: 2px dashed rgba(214,179,106,0.2);
+      background: rgba(255, 255, 255, 0.03);
+      border: 2px dashed rgba(214, 179, 106, 0.2);
       border-radius: 20px;
-      text-align: center; padding: 48px;
+      text-align: center;
+      padding: 48px;
     }
-    .win-coming-soon .cs-icon { font-size: 3rem; margin-bottom: 16px; }
+
+    .win-coming-soon .cs-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+
     .win-coming-soon h3 {
-      font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700;
-      color: var(--gold-primary); margin-bottom: 10px;
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      margin-bottom: 10px;
     }
-    .win-coming-soon p { color: var(--text-secondary); font-size: 0.95rem; margin: 0; }
+
+    .win-coming-soon p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin: 0;
+    }
 
     /* Lightbox */
     .win-lightbox {
-      display: none; position: fixed; inset: 0;
-      background: rgba(0,0,0,0.92); z-index: 9999;
-      align-items: center; justify-content: center;
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
     }
-    .win-lightbox.open { display: flex; }
+
+    .win-lightbox.open {
+      display: flex;
+    }
+
     .win-lightbox img {
-      max-width: 90vw; max-height: 88vh;
+      max-width: 90vw;
+      max-height: 88vh;
       border-radius: 12px;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
     }
+
     .win-lightbox-close {
-      position: absolute; top: 20px; right: 24px;
-      background: rgba(255,255,255,0.1); border: none;
-      color: #fff; font-size: 1.8rem; width: 44px; height: 44px;
-      border-radius: 50%; cursor: pointer; display: flex;
-      align-items: center; justify-content: center;
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      font-size: 1.8rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: background 0.2s;
     }
-    .win-lightbox-close:hover { background: rgba(214,179,106,0.3); }
+
+    .win-lightbox-close:hover {
+      background: rgba(214, 179, 106, 0.3);
+    }
 
     /* Mobile */
     @media (max-width: 900px) {
-      .win-layout { grid-template-columns: 1fr; }
-      .win-sidenav { position: static; display: flex; overflow-x: auto; padding: 0; border-right: none; border-bottom: 1px solid rgba(214,179,106,0.12); }
-      .win-sidenav-title { display: none; }
-      .win-sidenav-link { flex-direction: column; gap: 4px; padding: 12px 14px; font-size: 0.78rem; border-left: none; border-bottom: 3px solid transparent; white-space: nowrap; }
-      .win-sidenav-link.active, .win-sidenav-link:hover { border-left-color: transparent; border-bottom-color: var(--gold-primary); }
-      .win-content { padding: 28px 20px; }
-      .win-img-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .win-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .win-sidenav {
+        position: static;
+        display: flex;
+        overflow-x: auto;
+        padding: 0;
+        border-right: none;
+        border-bottom: 1px solid rgba(214, 179, 106, 0.12);
+      }
+
+      .win-sidenav-title {
+        display: none;
+      }
+
+      .win-sidenav-link {
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px 14px;
+        font-size: 0.78rem;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        white-space: nowrap;
+      }
+
+      .win-sidenav-link.active,
+      .win-sidenav-link:hover {
+        border-left-color: transparent;
+        border-bottom-color: var(--gold-primary);
+      }
+
+      .win-content {
+        padding: 28px 20px;
+      }
+
+      .win-img-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
     }
+
     @media (max-width: 540px) {
-      .win-img-grid { grid-template-columns: 1fr; }
+      .win-img-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 
 </head>
+
 <body>
 
   <!-- ======= PAGE TRANSITION OVERLAY ======= -->
@@ -294,7 +440,13 @@
     <div class="header-inner container">
       <a href="index.html" class="logo-link" aria-label="Patel Windows &amp; Doors Ltd Home">
         <div class="logo-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="8" height="8" rx="1" />
+            <rect x="13" y="3" width="8" height="8" rx="1" />
+            <rect x="3" y="13" width="8" height="8" rx="1" />
+            <rect x="13" y="13" width="8" height="8" rx="1" />
+          </svg>
         </div>
         <div class="logo-text">
           <span class="logo-title">PATEL <span>WINDOWS &amp; DOORS LTD</span></span>
@@ -307,75 +459,111 @@
         <div class="nav-dropdown">
           <a href="windows.html" class="nav-link active">Windows <span class="dropdown-arrow"></span></a>
           <div class="nav-dropdown-menu">
-            <a href="windows.html#upvc" class="nav-dropdown-item" onclick="showSection('upvc')"><span class="item-num">1</span> uPVC Windows</a>
-            <a href="windows.html#aluminium" class="nav-dropdown-item" onclick="showSection('aluminium')"><span class="item-num">2</span> Aluminium Windows</a>
-            <a href="windows.html#flush-casement" class="nav-dropdown-item" onclick="showSection('flush-casement')"><span class="item-num">3</span> Flush Casement Windows</a>
-            <a href="windows.html#sliding-sash" class="nav-dropdown-item" onclick="showSection('sliding-sash')"><span class="item-num">4</span> Sliding Sash Windows</a>
-            <a href="windows.html#tilt-turn" class="nav-dropdown-item" onclick="showSection('tilt-turn')"><span class="item-num">5</span> Tilt and Turn Windows</a>
-            <a href="windows.html#french-casement" class="nav-dropdown-item" onclick="showSection('french-casement')"><span class="item-num">6</span> French Casement Windows</a>
-            <a href="windows.html#bay-bow" class="nav-dropdown-item" onclick="showSection('bay-bow')"><span class="item-num">7</span> Bay and Bow Windows</a>
+            <a href="windows.html#upvc" class="nav-dropdown-item" onclick="showSection('upvc')"><span
+                class="item-num">1</span> uPVC Windows</a>
+            <a href="windows.html#aluminium" class="nav-dropdown-item" onclick="showSection('aluminium')"><span
+                class="item-num">2</span> Aluminium Windows</a>
+            <a href="windows.html#flush-casement" class="nav-dropdown-item"
+              onclick="showSection('flush-casement')"><span class="item-num">3</span> Flush Casement Windows</a>
+            <a href="windows.html#sliding-sash" class="nav-dropdown-item" onclick="showSection('sliding-sash')"><span
+                class="item-num">4</span> Sliding Sash Windows</a>
+            <a href="windows.html#tilt-turn" class="nav-dropdown-item" onclick="showSection('tilt-turn')"><span
+                class="item-num">5</span> Tilt and Turn Windows</a>
+            <a href="windows.html#french-casement" class="nav-dropdown-item"
+              onclick="showSection('french-casement')"><span class="item-num">6</span> French Casement Windows</a>
+            <a href="windows.html#bay-bow" class="nav-dropdown-item" onclick="showSection('bay-bow')"><span
+                class="item-num">7</span> Bay and Bow Windows</a>
             <div class="nav-dropdown-divider"></div>
-            <a href="windows.html#heritage" class="nav-dropdown-item" onclick="showSection('heritage')"><span class="item-num">8</span> Heritage Windows</a>
-            <a href="windows.html#timber" class="nav-dropdown-item" onclick="showSection('timber')"><span class="item-num">9</span> Timber Windows</a>
-            <a href="windows.html#roof-skylights" class="nav-dropdown-item" onclick="showSection('roof-skylights')"><span class="item-num">10</span> Roof Windows &amp; Skylights</a>
-            <a href="windows.html#commercial" class="nav-dropdown-item" onclick="showSection('commercial')"><span class="item-num">11</span> Commercial Windows</a>
-            <a href="windows.html#bespoke" class="nav-dropdown-item" onclick="showSection('bespoke')"><span class="item-num">12</span> Bespoke Windows</a>
+            <a href="windows.html#heritage" class="nav-dropdown-item" onclick="showSection('heritage')"><span
+                class="item-num">8</span> Heritage Windows</a>
+            <a href="windows.html#timber" class="nav-dropdown-item" onclick="showSection('timber')"><span
+                class="item-num">9</span> Timber Windows</a>
+            <a href="windows.html#roof-skylights" class="nav-dropdown-item"
+              onclick="showSection('roof-skylights')"><span class="item-num">10</span> Roof Windows &amp; Skylights</a>
+            <a href="windows.html#commercial" class="nav-dropdown-item" onclick="showSection('commercial')"><span
+                class="item-num">11</span> Commercial Windows</a>
+            <a href="windows.html#bespoke" class="nav-dropdown-item" onclick="showSection('bespoke')"><span
+                class="item-num">12</span> Bespoke Windows</a>
           </div>
         </div>
         <div class="nav-dropdown">
           <a href="doors.html" class="nav-link">Doors <span class="dropdown-arrow"></span></a>
           <div class="nav-dropdown-menu">
-            <a href="doors.html#single-upvc-doors" class="nav-dropdown-item"><span class="item-num">1</span> Single Upvc Doors</a>
-            <a href="doors.html#composite-doors" class="nav-dropdown-item"><span class="item-num">2</span> Composite Doors</a>
+            <a href="doors.html#single-upvc-doors" class="nav-dropdown-item"><span class="item-num">1</span> Single Upvc
+              Doors</a>
+            <a href="doors.html#composite-doors" class="nav-dropdown-item"><span class="item-num">2</span> Composite
+              Doors</a>
             <a href="doors.html#bifold-doors" class="nav-dropdown-item"><span class="item-num">3</span> Bifold Doors</a>
-          <a href="doors.html#french-doors" class="nav-dropdown-item"><span class="item-num">4</span> French Doors</a>
+            <a href="doors.html#french-doors" class="nav-dropdown-item"><span class="item-num">4</span> French Doors</a>
             <a href="doors.html#patio-doors" class="nav-dropdown-item"><span class="item-num">5</span> Patio Doors</a>
           </div>
         </div>
         <div class="nav-dropdown">
-          <a href="conservatories.html" class="nav-link">Conservatories &amp; Roofing <span class="dropdown-arrow"></span></a>
+          <a href="conservatories.html" class="nav-link">Conservatories &amp; Roofing <span
+              class="dropdown-arrow"></span></a>
           <div class="nav-dropdown-menu">
-            <a href="conservatories.html#roof-lanterns" class="nav-dropdown-item"><span class="item-num">1</span> Roof Lanterns</a>
-            <a href="conservatories.html#conservatory" class="nav-dropdown-item"><span class="item-num">2</span> Conservatory</a>
+            <a href="conservatories.html#roof-lanterns" class="nav-dropdown-item"><span class="item-num">1</span> Roof
+              Lanterns</a>
+            <a href="conservatories.html#conservatory" class="nav-dropdown-item"><span class="item-num">2</span>
+              Conservatory</a>
           </div>
         </div>
         <div class="nav-dropdown">
           <a href="glass.html" class="nav-link">Glass <span class="dropdown-arrow"></span></a>
           <div class="nav-dropdown-menu">
-            <a href="glass.html#clear-double" class="nav-dropdown-item"><span class="item-num">1</span> Clear Double Glazing</a>
-            <a href="glass.html#triple-glazing" class="nav-dropdown-item"><span class="item-num">2</span> Triple Glazing</a>
+            <a href="glass.html#clear-double" class="nav-dropdown-item"><span class="item-num">1</span> Clear Double
+              Glazing</a>
+            <a href="glass.html#triple-glazing" class="nav-dropdown-item"><span class="item-num">2</span> Triple
+              Glazing</a>
             <a href="glass.html#low-e" class="nav-dropdown-item"><span class="item-num">3</span> Low-E Glass</a>
-            <a href="glass.html#toughened" class="nav-dropdown-item"><span class="item-num">4</span> Toughened Safety Glass</a>
-            <a href="glass.html#laminated" class="nav-dropdown-item"><span class="item-num">5</span> Laminated Safety Glass</a>
+            <a href="glass.html#toughened" class="nav-dropdown-item"><span class="item-num">4</span> Toughened Safety
+              Glass</a>
+            <a href="glass.html#laminated" class="nav-dropdown-item"><span class="item-num">5</span> Laminated Safety
+              Glass</a>
             <a href="glass.html#acoustic" class="nav-dropdown-item"><span class="item-num">6</span> Acoustic Glass</a>
-            <a href="glass.html#solar-control" class="nav-dropdown-item"><span class="item-num">7</span> Solar-Control Glass</a>
+            <a href="glass.html#solar-control" class="nav-dropdown-item"><span class="item-num">7</span> Solar-Control
+              Glass</a>
             <div class="nav-dropdown-divider"></div>
-            <a href="glass.html#obscure" class="nav-dropdown-item"><span class="item-num">8</span> Obscure Privacy Glass</a>
+            <a href="glass.html#obscure" class="nav-dropdown-item"><span class="item-num">8</span> Obscure Privacy
+              Glass</a>
             <a href="glass.html#frosted" class="nav-dropdown-item"><span class="item-num">9</span> Frosted Glass</a>
-            <a href="glass.html#georgian" class="nav-dropdown-item"><span class="item-num">10</span> Georgian Decorative Glass</a>
-            <a href="glass.html#leaded" class="nav-dropdown-item"><span class="item-num">11</span> Leaded Decorative Glass</a>
+            <a href="glass.html#georgian" class="nav-dropdown-item"><span class="item-num">10</span> Georgian Decorative
+              Glass</a>
+            <a href="glass.html#leaded" class="nav-dropdown-item"><span class="item-num">11</span> Leaded Decorative
+              Glass</a>
             <a href="glass.html#tinted" class="nav-dropdown-item"><span class="item-num">12</span> Tinted Glass</a>
           </div>
         </div>
         <a href="fascia.html" class="nav-link" style="white-space:nowrap;">Fascia &amp; Gutterings</a>
         <div class="mobile-nav-actions">
-          <a href="#" class="btn btn-outline btn-sm mobile-quote-btn inq-open-btn" style="border-color:#D6B36A;color:#D6B36A;white-space:nowrap;">Inquiry</a>
+          <a href="#" class="btn btn-outline btn-sm mobile-quote-btn inq-open-btn"
+            style="border-color:#D6B36A;color:#D6B36A;white-space:nowrap;">Inquiry</a>
           <a href="feedback.html" class="btn btn-primary btn-sm mobile-quote-btn">Feedback</a>
         </div>
       </nav>
       <div class="header-actions">
-          <a href="#" class="btn btn-outline inq-open-btn" style="border-color:#D6B36A;color:#D6B36A;font-size:0.95rem;padding:10px 20px;font-weight:700;display:inline-flex;align-items:center;gap:7px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-            Inquiry
-          </a>
-          <a href="feedback.html" class="btn btn-primary" style="font-size:0.95rem;padding:10px 20px;font-weight:700;display:inline-flex;align-items:center;gap:7px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-            Feedback
-          </a>
+        <a href="#" class="btn btn-outline inq-open-btn"
+          style="border-color:#D6B36A;color:#D6B36A;font-size:0.95rem;padding:10px 20px;font-weight:700;display:inline-flex;align-items:center;gap:7px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          Inquiry
+        </a>
+        <a href="feedback.html" class="btn btn-primary"
+          style="font-size:0.95rem;padding:10px 20px;font-weight:700;display:inline-flex;align-items:center;gap:7px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          Feedback
+        </a>
         <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation" aria-expanded="false">
-          <span class="toggle-bar" style="display:block;width:22px;height:2px;background:#ffffff;border-radius:2px;"></span>
-          <span class="toggle-bar" style="display:block;width:22px;height:2px;background:#ffffff;border-radius:2px;"></span>
-          <span class="toggle-bar" style="display:block;width:22px;height:2px;background:#ffffff;border-radius:2px;"></span>
+          <span class="toggle-bar"
+            style="display:block;width:22px;height:2px;background:#ffffff;border-radius:2px;"></span>
+          <span class="toggle-bar"
+            style="display:block;width:22px;height:2px;background:#ffffff;border-radius:2px;"></span>
+          <span class="toggle-bar"
+            style="display:block;width:22px;height:2px;background:#ffffff;border-radius:2px;"></span>
         </button>
       </div>
     </div>
@@ -386,7 +574,8 @@
     <div class="container">
       <span class="eyebrow">OUR WINDOW COLLECTION</span>
       <h1>Premium <span>Windows</span> for Every Home</h1>
-      <p>From energy-efficient uPVC to sleek aluminium and heritage timber — explore our complete range of high-quality window solutions.</p>
+      <p>From energy-efficient uPVC to sleek aluminium and heritage timber — explore our complete range of high-quality
+        window solutions.</p>
     </div>
   </section>
 
@@ -397,16 +586,23 @@
     <aside class="win-sidenav">
       <div class="win-sidenav-title">Window Types</div>
       <a class="win-sidenav-link active" href="#upvc" data-section="upvc"><span class="sn-num">1</span> uPVC Windows</a>
-      <a class="win-sidenav-link" href="#aluminium" data-section="aluminium"><span class="sn-num">2</span> Aluminium Windows</a>
-      <a class="win-sidenav-link" href="#flush-casement" data-section="flush-casement"><span class="sn-num">3</span> Flush Casement</a>
-      <a class="win-sidenav-link" href="#sliding-sash" data-section="sliding-sash"><span class="sn-num">4</span> Sliding Sash</a>
-      <a class="win-sidenav-link" href="#tilt-turn" data-section="tilt-turn"><span class="sn-num">5</span> Tilt and Turn</a>
-      <a class="win-sidenav-link" href="#french-casement" data-section="french-casement"><span class="sn-num">6</span> French Casement</a>
+      <a class="win-sidenav-link" href="#aluminium" data-section="aluminium"><span class="sn-num">2</span> Aluminium
+        Windows</a>
+      <a class="win-sidenav-link" href="#flush-casement" data-section="flush-casement"><span class="sn-num">3</span>
+        Flush Casement</a>
+      <a class="win-sidenav-link" href="#sliding-sash" data-section="sliding-sash"><span class="sn-num">4</span> Sliding
+        Sash</a>
+      <a class="win-sidenav-link" href="#tilt-turn" data-section="tilt-turn"><span class="sn-num">5</span> Tilt and
+        Turn</a>
+      <a class="win-sidenav-link" href="#french-casement" data-section="french-casement"><span class="sn-num">6</span>
+        French Casement</a>
       <a class="win-sidenav-link" href="#bay-bow" data-section="bay-bow"><span class="sn-num">7</span> Bay and Bow</a>
       <a class="win-sidenav-link" href="#heritage" data-section="heritage"><span class="sn-num">8</span> Heritage</a>
       <a class="win-sidenav-link" href="#timber" data-section="timber"><span class="sn-num">9</span> Timber</a>
-      <a class="win-sidenav-link" href="#roof-skylights" data-section="roof-skylights"><span class="sn-num">10</span> Roof &amp; Skylights</a>
-      <a class="win-sidenav-link" href="#commercial" data-section="commercial"><span class="sn-num">11</span> Commercial</a>
+      <a class="win-sidenav-link" href="#roof-skylights" data-section="roof-skylights"><span class="sn-num">10</span>
+        Roof &amp; Skylights</a>
+      <a class="win-sidenav-link" href="#commercial" data-section="commercial"><span class="sn-num">11</span>
+        Commercial</a>
       <a class="win-sidenav-link" href="#bespoke" data-section="bespoke"><span class="sn-num">12</span> Bespoke</a>
     </aside>
 
@@ -419,27 +615,34 @@
           <div class="win-section-icon">🪟</div>
           <h2 class="win-section-title"><span>uPVC</span> Windows</h2>
         </div>
-        <p class="win-section-desc">Our uPVC windows combine exceptional thermal performance with low maintenance and long-lasting durability. Available in a wide range of styles, colours and finishes to perfectly complement your home.</p>
+        <p class="win-section-desc">Our uPVC windows combine exceptional thermal performance with low maintenance and
+          long-lasting durability. Available in a wide range of styles, colours and finishes to perfectly complement
+          your home.</p>
         <div class="win-section-divider"></div>
         <div class="win-img-grid">
           <div class="win-img-card" onclick="openLightbox(this)">
-            <img src="assets/images/products/upvc-window-1.jpg" alt="uPVC Window - White Double Casement" loading="lazy" />
+            <img src="assets/images/products/upvc-window-1.jpg" alt="uPVC Window - White Double Casement"
+              loading="lazy" />
             <div class="img-overlay"></div>
           </div>
           <div class="win-img-card" onclick="openLightbox(this)">
-            <img src="assets/images/products/upvc-window-2.jpg" alt="uPVC Window - White Triple Open Casement" loading="lazy" />
+            <img src="assets/images/products/upvc-window-2.jpg" alt="uPVC Window - White Triple Open Casement"
+              loading="lazy" />
             <div class="img-overlay"></div>
           </div>
           <div class="win-img-card" onclick="openLightbox(this)">
-            <img src="assets/images/products/upvc-window-3.jpg" alt="uPVC Window - Anthracite Grey Casement" loading="lazy" />
+            <img src="assets/images/products/upvc-window-3.jpg" alt="uPVC Window - Anthracite Grey Casement"
+              loading="lazy" />
             <div class="img-overlay"></div>
           </div>
           <div class="win-img-card" onclick="openLightbox(this)">
-            <img src="assets/images/products/upvc-window-4.jpg" alt="uPVC Window - Oak Wood Grain Casement" loading="lazy" />
+            <img src="assets/images/products/upvc-window-4.jpg" alt="uPVC Window - Oak Wood Grain Casement"
+              loading="lazy" />
             <div class="img-overlay"></div>
           </div>
           <div class="win-img-card" onclick="openLightbox(this)">
-            <img src="assets/images/products/upvc-window-5.jpg" alt="uPVC Window - White Georgian Bar Style" loading="lazy" />
+            <img src="assets/images/products/upvc-window-5.jpg" alt="uPVC Window - White Georgian Bar Style"
+              loading="lazy" />
             <div class="img-overlay"></div>
           </div>
         </div>
@@ -451,7 +654,8 @@
           <div class="win-section-icon">🏗️</div>
           <h2 class="win-section-title"><span>Aluminium</span> Windows</h2>
         </div>
-        <p class="win-section-desc">Sleek, slim-framed aluminium windows offer a contemporary look with excellent strength and durability. Ideal for modern homes and commercial properties seeking a minimalist aesthetic.</p>
+        <p class="win-section-desc">Sleek, slim-framed aluminium windows offer a contemporary look with excellent
+          strength and durability. Ideal for modern homes and commercial properties seeking a minimalist aesthetic.</p>
         <div class="win-section-divider"></div>
         <div class="win-img-grid">
           <div class="win-img-card" onclick="openLightbox(this)">
@@ -483,27 +687,34 @@
           <div class="win-section-icon">🏡</div>
           <h2 class="win-section-title"><span>Flush Casement</span> Windows</h2>
         </div>
-        <p class="win-section-desc">Flush casement windows sit flat within the frame for a clean, traditional appearance. Perfect for period properties and conservation areas, combining classic aesthetics with modern performance.</p>
+        <p class="win-section-desc">Flush casement windows sit flat within the frame for a clean, traditional
+          appearance. Perfect for period properties and conservation areas, combining classic aesthetics with modern
+          performance.</p>
         <div class="win-section-divider"></div>
         <div class="win-img-grid">
           <div class="win-img-card" onclick="openLightbox(this)">
-            <img src="assets/images/products/flush-casement-1.png" alt="Anthracite flush casement window" loading="lazy" />
+            <img src="assets/images/products/flush-casement-1.png" alt="Anthracite flush casement window"
+              loading="lazy" />
             <div class="img-overlay"></div>
           </div>
           <div class="win-img-card" onclick="openLightbox(this)">
-            <img src="assets/images/products/flush-casement-2.png" alt="Wood-effect flush casement window with decorative glass" loading="lazy" />
+            <img src="assets/images/products/flush-casement-2.png"
+              alt="Wood-effect flush casement window with decorative glass" loading="lazy" />
             <div class="img-overlay"></div>
           </div>
           <div class="win-img-card" onclick="openLightbox(this)">
-            <img src="assets/images/products/flush-casement-3.png" alt="Brown flush casement window with a central opening sash" loading="lazy" />
+            <img src="assets/images/products/flush-casement-3.png"
+              alt="Brown flush casement window with a central opening sash" loading="lazy" />
             <div class="img-overlay"></div>
           </div>
           <div class="win-img-card" onclick="openLightbox(this)">
-            <img src="assets/images/products/flush-casement-4.png" alt="Black flush casement window with decorative glazing" loading="lazy" />
+            <img src="assets/images/products/flush-casement-4.png"
+              alt="Black flush casement window with decorative glazing" loading="lazy" />
             <div class="img-overlay"></div>
           </div>
           <div class="win-img-card" onclick="openLightbox(this)">
-            <img src="assets/images/products/flush-casement-5.png" alt="Blue flush casement window with decorative glass" loading="lazy" />
+            <img src="assets/images/products/flush-casement-5.png"
+              alt="Blue flush casement window with decorative glass" loading="lazy" />
             <div class="img-overlay"></div>
           </div>
         </div>
@@ -515,7 +726,8 @@
           <div class="win-section-icon">🏛️</div>
           <h2 class="win-section-title"><span>Sliding Sash</span> Windows</h2>
         </div>
-        <p class="win-section-desc">Traditional sliding sash windows bring timeless elegance to your home. Our uPVC sash windows replicate the classic look while delivering excellent thermal and acoustic performance.</p>
+        <p class="win-section-desc">Traditional sliding sash windows bring timeless elegance to your home. Our uPVC sash
+          windows replicate the classic look while delivering excellent thermal and acoustic performance.</p>
         <div class="win-section-divider"></div>
         <div class="win-coming-soon">
           <div class="cs-icon">📸</div>
@@ -530,7 +742,8 @@
           <div class="win-section-icon">🔄</div>
           <h2 class="win-section-title"><span>Tilt and Turn</span> Windows</h2>
         </div>
-        <p class="win-section-desc">Versatile tilt and turn windows offer two opening options in one — tilt inward for ventilation or turn to open fully for easy cleaning. Popular in apartments and modern homes.</p>
+        <p class="win-section-desc">Versatile tilt and turn windows offer two opening options in one — tilt inward for
+          ventilation or turn to open fully for easy cleaning. Popular in apartments and modern homes.</p>
         <div class="win-section-divider"></div>
         <div class="win-coming-soon">
           <div class="cs-icon">📸</div>
@@ -545,7 +758,8 @@
           <div class="win-section-icon">🌿</div>
           <h2 class="win-section-title"><span>French Casement</span> Windows</h2>
         </div>
-        <p class="win-section-desc">French casement windows feature two full-length sashes that open outward with no central bar, creating a wide, unobstructed view and maximum ventilation. Elegant and stylish.</p>
+        <p class="win-section-desc">French casement windows feature two full-length sashes that open outward with no
+          central bar, creating a wide, unobstructed view and maximum ventilation. Elegant and stylish.</p>
         <div class="win-section-divider"></div>
         <div class="win-coming-soon">
           <div class="cs-icon">📸</div>
@@ -560,7 +774,8 @@
           <div class="win-section-icon">🏠</div>
           <h2 class="win-section-title"><span>Bay and Bow</span> Windows</h2>
         </div>
-        <p class="win-section-desc">Bay and bow windows project outward from the main wall to create extra space and flood your room with natural light. A stunning architectural feature for any home.</p>
+        <p class="win-section-desc">Bay and bow windows project outward from the main wall to create extra space and
+          flood your room with natural light. A stunning architectural feature for any home.</p>
         <div class="win-section-divider"></div>
         <div class="win-coming-soon">
           <div class="cs-icon">📸</div>
@@ -575,7 +790,9 @@
           <div class="win-section-icon">🏰</div>
           <h2 class="win-section-title"><span>Heritage</span> Windows</h2>
         </div>
-        <p class="win-section-desc">Our heritage windows are designed to replicate traditional steel or timber windows for listed buildings and conservation areas, meeting planning requirements while delivering modern energy efficiency.</p>
+        <p class="win-section-desc">Our heritage windows are designed to replicate traditional steel or timber windows
+          for listed buildings and conservation areas, meeting planning requirements while delivering modern energy
+          efficiency.</p>
         <div class="win-section-divider"></div>
         <div class="win-coming-soon">
           <div class="cs-icon">📸</div>
@@ -590,7 +807,9 @@
           <div class="win-section-icon">🌲</div>
           <h2 class="win-section-title"><span>Timber</span> Windows</h2>
         </div>
-        <p class="win-section-desc">Natural timber windows offer unmatched warmth and character. Crafted from sustainably sourced wood, our timber windows are precision-engineered for durability and long-lasting beauty.</p>
+        <p class="win-section-desc">Natural timber windows offer unmatched warmth and character. Crafted from
+          sustainably sourced wood, our timber windows are precision-engineered for durability and long-lasting beauty.
+        </p>
         <div class="win-section-divider"></div>
         <div class="win-coming-soon">
           <div class="cs-icon">📸</div>
@@ -605,7 +824,8 @@
           <div class="win-section-icon">☀️</div>
           <h2 class="win-section-title"><span>Roof Windows</span> &amp; Skylights</h2>
         </div>
-        <p class="win-section-desc">Roof windows and skylights transform any room by flooding it with natural daylight from above. Available in fixed, opening and electric options to suit any roof type or pitch.</p>
+        <p class="win-section-desc">Roof windows and skylights transform any room by flooding it with natural daylight
+          from above. Available in fixed, opening and electric options to suit any roof type or pitch.</p>
         <div class="win-section-divider"></div>
         <div class="win-coming-soon">
           <div class="cs-icon">📸</div>
@@ -620,7 +840,8 @@
           <div class="win-section-icon">🏢</div>
           <h2 class="win-section-title"><span>Commercial</span> Windows</h2>
         </div>
-        <p class="win-section-desc">We supply and install high-performance commercial windows for offices, schools, retail and industrial buildings. Designed for durability, security and energy efficiency at scale.</p>
+        <p class="win-section-desc">We supply and install high-performance commercial windows for offices, schools,
+          retail and industrial buildings. Designed for durability, security and energy efficiency at scale.</p>
         <div class="win-section-divider"></div>
         <div class="win-coming-soon">
           <div class="cs-icon">📸</div>
@@ -635,7 +856,8 @@
           <div class="win-section-icon">✨</div>
           <h2 class="win-section-title"><span>Bespoke</span> Windows</h2>
         </div>
-        <p class="win-section-desc">Need something truly unique? Our bespoke window service allows you to design custom shapes, sizes and configurations. From arched windows to geometric designs — we can create any style.</p>
+        <p class="win-section-desc">Need something truly unique? Our bespoke window service allows you to design custom
+          shapes, sizes and configurations. From arched windows to geometric designs — we can create any style.</p>
         <div class="win-section-divider"></div>
         <div class="win-coming-soon">
           <div class="cs-icon">📸</div>
@@ -656,11 +878,16 @@
   <!-- CTA -->
   <section style="background:#101B3D;padding:70px 0;text-align:center;">
     <div class="container">
-      <h2 style="font-family:var(--font-heading);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;color:#fff;margin-bottom:14px;">Ready to <span style="color:var(--gold-primary);">Transform</span> Your Home?</h2>
-      <p style="color:var(--text-secondary);font-size:1.05rem;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto;">Get a free, no-obligation quote for your new windows today.</p>
+      <h2
+        style="font-family:var(--font-heading);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;color:#fff;margin-bottom:14px;">
+        Ready to <span style="color:var(--gold-primary);">Transform</span> Your Home?</h2>
+      <p
+        style="color:var(--text-secondary);font-size:1.05rem;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto;">
+        Get a free, no-obligation quote for your new windows today.</p>
       <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
         <a href="contact.html" class="btn btn-primary" style="font-size:1.05rem;padding:14px 32px;">Get a Free Quote</a>
-        <a href="tel:07123456789" class="btn btn-outline" style="font-size:1.05rem;padding:14px 32px;">Call: 07123 456 789</a>
+        <a href="tel:07123456789" class="btn btn-outline" style="font-size:1.05rem;padding:14px 32px;">Call: 07123 456
+          789</a>
       </div>
     </div>
   </section>
@@ -672,9 +899,16 @@
         <div class="footer-brand">
           <div class="footer-logo">
             <div class="logo-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="8" height="8" rx="1" />
+                <rect x="13" y="3" width="8" height="8" rx="1" />
+                <rect x="3" y="13" width="8" height="8" rx="1" />
+                <rect x="13" y="13" width="8" height="8" rx="1" />
+              </svg>
             </div>
-            <div><span class="logo-title" style="font-size:0.95rem;">PATEL <span>WINDOWS &amp; DOORS LTD</span></span></div>
+            <div><span class="logo-title" style="font-size:0.95rem;">PATEL <span>WINDOWS &amp; DOORS LTD</span></span>
+            </div>
           </div>
           <p class="footer-desc">Premium windows, doors, conservatories and glass solutions for every home.</p>
         </div>
@@ -703,7 +937,7 @@
   </footer>
 
   <!-- WhatsApp FAB -->
-    <!-- ================= FLOATING ACTION BUTTONS ================= -->
+  <!-- ================= FLOATING ACTION BUTTONS ================= -->
 
   <!-- FAB 3D Door Intro Overlay (same as website startup animation) -->
   <div id="fab-door-overlay" aria-hidden="true" style="display:none;">
@@ -769,19 +1003,36 @@
     <!-- Contact Options (hidden by default) -->
     <div id="fab-options" class="fab-options">
       <a href="tel:+447123456789" class="fab-btn fab-call" aria-label="Call us">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.4 2 2 0 0 1 3.62 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.29 6.29l1.86-1.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.4 2 2 0 0 1 3.62 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.29 6.29l1.86-1.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
         <span class="fab-label">Call Us</span>
       </a>
       <a href="mailto:info@patelwindowdoor.co.uk" class="fab-btn fab-email" aria-label="Email us">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+          <polyline points="22,6 12,13 2,6" />
+        </svg>
         <span class="fab-label">Email Us</span>
       </a>
-      <a href="https://maps.google.com/?q=119+Macaulay+Road+Luton+LU4+0LP" target="_blank" rel="noopener" class="fab-btn fab-map" aria-label="Location">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <a href="https://maps.google.com/?q=119+Macaulay+Road+Luton+LU4+0LP" target="_blank" rel="noopener"
+        class="fab-btn fab-map" aria-label="Location">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
         <span class="fab-label">Location</span>
       </a>
-      <a href="https://wa.me/447123456789?text=Hi%2C%20I%27d%20like%20to%20get%20a%20free%20quote" target="_blank" rel="noopener" class="fab-btn fab-wa" aria-label="Chat with Patel Desk">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      <a href="https://wa.me/447123456789?text=Hi%2C%20I%27d%20like%20to%20get%20a%20free%20quote" target="_blank"
+        rel="noopener" class="fab-btn fab-wa" aria-label="Chat with Patel Desk">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+        </svg>
         <span class="fab-label">Chat with Patel Desk</span>
       </a>
     </div>
@@ -791,13 +1042,15 @@
       <span class="fab-trigger-icon" id="fabTriggerIcon">
         <!-- Patel logo icon -->
         <svg width="26" height="26" viewBox="0 0 100 100" fill="none" id="fabLogoIcon">
-          <rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#D6B36A" stroke-width="8"/>
-          <line x1="50" y1="13" x2="50" y2="87" stroke="#D6B36A" stroke-width="6"/>
-          <line x1="13" y1="50" x2="87" y2="50" stroke="#D6B36A" stroke-width="6"/>
+          <rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#D6B36A" stroke-width="8" />
+          <line x1="50" y1="13" x2="50" y2="87" stroke="#D6B36A" stroke-width="6" />
+          <line x1="13" y1="50" x2="87" y2="50" stroke="#D6B36A" stroke-width="6" />
         </svg>
         <!-- Close X (hidden by default) -->
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D6B36A" stroke-width="2.5" stroke-linecap="round" id="fabCloseIcon" style="display:none;">
-          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D6B36A" stroke-width="2.5"
+          stroke-linecap="round" id="fabCloseIcon" style="display:none;">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </span>
     </button>
@@ -805,158 +1058,261 @@
   </div>
 
   <style>
-  @keyframes fabSlideIn {
-    from { opacity:0; transform:translateX(80px) scale(0.85); }
-    to   { opacity:1; transform:translateX(0) scale(1); }
-  }
-  @keyframes fabPulse {
-    0%,100% { box-shadow:0 0 0 0 rgba(214,179,106,0.5); }
-    50%      { box-shadow:0 0 0 12px rgba(214,179,106,0); }
-  }
+    @keyframes fabSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(80px) scale(0.85);
+      }
 
-  .fab-group {
-    position:fixed; bottom:28px; right:28px;
-    z-index:50000;
-    display:flex; flex-direction:column; align-items:flex-end; gap:10px;
-    animation: fabSlideIn 0.55s cubic-bezier(0.34,1.56,0.64,1) 0.3s both;
-  }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
 
-  /* Options container */
-  .fab-options {
-    display:flex; flex-direction:column; align-items:flex-end; gap:10px;
-    pointer-events:none; opacity:0;
-    transform:translateY(16px) scale(0.95);
-    transition:opacity 0.3s ease, transform 0.35s cubic-bezier(0.34,1.4,0.64,1);
-  }
-  .fab-options.open {
-    pointer-events:auto; opacity:1;
-    transform:translateY(0) scale(1);
-  }
+    @keyframes fabPulse {
 
-  /* Every contact button */
-  .fab-btn {
-    display:flex; align-items:center; gap:10px;
-    padding:11px 20px 11px 14px; border-radius:50px;
-    font-size:0.87rem; font-weight:700;
-    text-decoration:none; color:#fff;
-    white-space:nowrap; font-family:'Outfit',sans-serif;
-    transition:transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .fab-btn:hover { transform:translateX(-5px); }
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(214, 179, 106, 0.5);
+      }
 
-  .fab-call  { background:linear-gradient(135deg,#22c55e,#15803d); box-shadow:0 4px 16px rgba(34,197,94,0.4); }
-  .fab-email { background:linear-gradient(135deg,#3b82f6,#1d4ed8); box-shadow:0 4px 16px rgba(59,130,246,0.4); }
-  .fab-map   { background:linear-gradient(135deg,#f97316,#c2410c); box-shadow:0 4px 16px rgba(249,115,22,0.4); }
-  .fab-wa    { background:linear-gradient(135deg,#25D366,#128C7E); box-shadow:0 4px 16px rgba(37,211,102,0.4); }
-  .fab-call:hover  { box-shadow:0 8px 24px rgba(34,197,94,0.6); }
-  .fab-email:hover { box-shadow:0 8px 24px rgba(59,130,246,0.6); }
-  .fab-map:hover   { box-shadow:0 8px 24px rgba(249,115,22,0.6); }
-  .fab-wa:hover    { box-shadow:0 8px 24px rgba(37,211,102,0.6); }
+      50% {
+        box-shadow: 0 0 0 12px rgba(214, 179, 106, 0);
+      }
+    }
 
-  /* Staggered item animation when opening */
-  .fab-options.open .fab-btn:nth-child(1) { animation:fabSlideIn 0.35s cubic-bezier(0.34,1.4,0.64,1) 0.05s both; }
-  .fab-options.open .fab-btn:nth-child(2) { animation:fabSlideIn 0.35s cubic-bezier(0.34,1.4,0.64,1) 0.12s both; }
-  .fab-options.open .fab-btn:nth-child(3) { animation:fabSlideIn 0.35s cubic-bezier(0.34,1.4,0.64,1) 0.19s both; }
-  .fab-options.open .fab-btn:nth-child(4) { animation:fabSlideIn 0.35s cubic-bezier(0.34,1.4,0.64,1) 0.26s both; }
+    .fab-group {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 50000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      animation: fabSlideIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+    }
 
-  /* Main trigger button */
-  .fab-trigger {
-    width:58px; height:58px; border-radius:50%;
-    background:linear-gradient(135deg,#1a2d60,#101B3D);
-    border:2px solid #D6B36A;
-    display:flex; align-items:center; justify-content:center;
-    cursor:pointer;
-    box-shadow:0 4px 20px rgba(0,0,0,0.5);
-    transition:transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-    animation:fabPulse 2.5s ease-in-out 1.5s infinite;
-  }
-  .fab-trigger:hover { transform:scale(1.1); box-shadow:0 8px 28px rgba(214,179,106,0.4); }
-  .fab-trigger.active { background:linear-gradient(135deg,#2a1a40,#1a1040); animation:none; transform:rotate(0deg); }
+    /* Options container */
+    .fab-options {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(16px) scale(0.95);
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
 
-  @media (max-width:600px) {
-    .fab-group { bottom:16px; right:16px; }
-    .fab-label { display:none; }
-    .fab-btn { width:44px; height:44px; padding:0; justify-content:center; border-radius:50%; }
-    .fab-trigger { width:52px; height:52px; }
-  }
+    .fab-options.open {
+      pointer-events: auto;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Every contact button */
+    .fab-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 20px 11px 14px;
+      border-radius: 50px;
+      font-size: 0.87rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+      white-space: nowrap;
+      font-family: 'Outfit', sans-serif;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fab-btn:hover {
+      transform: translateX(-5px);
+    }
+
+    .fab-call {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      box-shadow: 0 4px 16px rgba(34, 197, 94, 0.4);
+    }
+
+    .fab-email {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+    }
+
+    .fab-map {
+      background: linear-gradient(135deg, #f97316, #c2410c);
+      box-shadow: 0 4px 16px rgba(249, 115, 22, 0.4);
+    }
+
+    .fab-wa {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+    }
+
+    .fab-call:hover {
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.6);
+    }
+
+    .fab-email:hover {
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.6);
+    }
+
+    .fab-map:hover {
+      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.6);
+    }
+
+    .fab-wa:hover {
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.6);
+    }
+
+    /* Staggered item animation when opening */
+    .fab-options.open .fab-btn:nth-child(1) {
+      animation: fabSlideIn 0.35s cubic-bezier(0.34, 1.4, 0.64, 1) 0.05s both;
+    }
+
+    .fab-options.open .fab-btn:nth-child(2) {
+      animation: fabSlideIn 0.35s cubic-bezier(0.34, 1.4, 0.64, 1) 0.12s both;
+    }
+
+    .fab-options.open .fab-btn:nth-child(3) {
+      animation: fabSlideIn 0.35s cubic-bezier(0.34, 1.4, 0.64, 1) 0.19s both;
+    }
+
+    .fab-options.open .fab-btn:nth-child(4) {
+      animation: fabSlideIn 0.35s cubic-bezier(0.34, 1.4, 0.64, 1) 0.26s both;
+    }
+
+    /* Main trigger button */
+    .fab-trigger {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a2d60, #101B3D);
+      border: 2px solid #D6B36A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      animation: fabPulse 2.5s ease-in-out 1.5s infinite;
+    }
+
+    .fab-trigger:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 28px rgba(214, 179, 106, 0.4);
+    }
+
+    .fab-trigger.active {
+      background: linear-gradient(135deg, #2a1a40, #1a1040);
+      animation: none;
+      transform: rotate(0deg);
+    }
+
+    @media (max-width:600px) {
+      .fab-group {
+        bottom: 16px;
+        right: 16px;
+      }
+
+      .fab-label {
+        display: none;
+      }
+
+      .fab-btn {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+      }
+
+      .fab-trigger {
+        width: 52px;
+        height: 52px;
+      }
+    }
   </style>
 
   <script>
-  (function(){
-    var doorOverlay = document.getElementById('fab-door-overlay');
-    var trigger     = document.getElementById('fabTrigger');
-    var options     = document.getElementById('fab-options');
-    var logoIco     = document.getElementById('fabLogoIcon');
-    var closeIco    = document.getElementById('fabCloseIcon');
-    if (!trigger || !doorOverlay) return;
+    (function () {
+      var doorOverlay = document.getElementById('fab-door-overlay');
+      var trigger = document.getElementById('fabTrigger');
+      var options = document.getElementById('fab-options');
+      var logoIco = document.getElementById('fabLogoIcon');
+      var closeIco = document.getElementById('fabCloseIcon');
+      if (!trigger || !doorOverlay) return;
 
-    var isOpen = false;
-    var isAnimating = false;
+      var isOpen = false;
+      var isAnimating = false;
 
-    function showDoorIntroThenOpen() {
-      if (isAnimating) return;
-      isAnimating = true;
+      function showDoorIntroThenOpen() {
+        if (isAnimating) return;
+        isAnimating = true;
 
-      doorOverlay.classList.remove('pt-active', 'pt-open', 'fab-door-fadeout');
-      doorOverlay.style.display = 'flex';
-      void doorOverlay.offsetWidth;
+        doorOverlay.classList.remove('pt-active', 'pt-open', 'fab-door-fadeout');
+        doorOverlay.style.display = 'flex';
+        void doorOverlay.offsetWidth;
 
-      requestAnimationFrame(function(){
-        requestAnimationFrame(function(){
-          doorOverlay.classList.add('pt-active');
-          setTimeout(function(){
-            doorOverlay.classList.add('pt-open');
-          }, 250);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            doorOverlay.classList.add('pt-active');
+            setTimeout(function () {
+              doorOverlay.classList.add('pt-open');
+            }, 250);
 
-          setTimeout(function(){
-            doorOverlay.classList.add('fab-door-fadeout');
-            isOpen = true;
-            options.classList.add('open');
-            trigger.classList.add('active');
-            trigger.setAttribute('aria-expanded','true');
-            if(logoIco)  logoIco.style.display  = 'none';
-            if(closeIco) closeIco.style.display = 'block';
-          }, 2100);
+            setTimeout(function () {
+              doorOverlay.classList.add('fab-door-fadeout');
+              isOpen = true;
+              options.classList.add('open');
+              trigger.classList.add('active');
+              trigger.setAttribute('aria-expanded', 'true');
+              if (logoIco) logoIco.style.display = 'none';
+              if (closeIco) closeIco.style.display = 'block';
+            }, 2100);
 
-          setTimeout(function(){
-            doorOverlay.style.display = 'none';
-            doorOverlay.classList.remove('pt-active', 'pt-open', 'fab-door-fadeout');
-            isAnimating = false;
-          }, 2750);
+            setTimeout(function () {
+              doorOverlay.style.display = 'none';
+              doorOverlay.classList.remove('pt-active', 'pt-open', 'fab-door-fadeout');
+              isAnimating = false;
+            }, 2750);
+          });
         });
+      }
+
+      function closeOptions() {
+        isOpen = false;
+        options.classList.remove('open');
+        trigger.classList.remove('active');
+        trigger.setAttribute('aria-expanded', 'false');
+        if (logoIco) logoIco.style.display = 'block';
+        if (closeIco) closeIco.style.display = 'none';
+      }
+
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (isAnimating) return;
+        if (isOpen) { closeOptions(); }
+        else { showDoorIntroThenOpen(); }
       });
-    }
 
-    function closeOptions() {
-      isOpen = false;
-      options.classList.remove('open');
-      trigger.classList.remove('active');
-      trigger.setAttribute('aria-expanded','false');
-      if(logoIco)  logoIco.style.display  = 'block';
-      if(closeIco) closeIco.style.display = 'none';
-    }
-
-    trigger.addEventListener('click', function(e){
-      e.stopPropagation();
-      if (isAnimating) return;
-      if (isOpen) { closeOptions(); }
-      else { showDoorIntroThenOpen(); }
-    });
-
-    // Close on outside click
-    document.addEventListener('click', function(e){
-      if (isOpen && !document.getElementById('fabGroup').contains(e.target)) closeOptions();
-    });
-    document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape' && isOpen) closeOptions();
-    });
-  })();
+      // Close on outside click
+      document.addEventListener('click', function (e) {
+        if (isOpen && !document.getElementById('fabGroup').contains(e.target)) closeOptions();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isOpen) closeOptions();
+      });
+    })();
   </script>
   <script>
     // ===== WINDOWS PAGE TAB SYSTEM =====
     function showSection(sectionId) {
       // Hide all sections
-      document.querySelectorAll('.win-section').forEach(function(s) {
+      document.querySelectorAll('.win-section').forEach(function (s) {
         s.classList.remove('active');
       });
       // Show target
@@ -967,7 +1323,7 @@
         target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
       // Update sidenav active state
-      document.querySelectorAll('.win-sidenav-link').forEach(function(l) {
+      document.querySelectorAll('.win-sidenav-link').forEach(function (l) {
         l.classList.remove('active');
         if (l.getAttribute('data-section') === sectionId) {
           l.classList.add('active');
@@ -978,15 +1334,15 @@
     }
 
     // Sidenav click handler
-    document.querySelectorAll('.win-sidenav-link').forEach(function(link) {
-      link.addEventListener('click', function(e) {
+    document.querySelectorAll('.win-sidenav-link').forEach(function (link) {
+      link.addEventListener('click', function (e) {
         e.preventDefault();
         showSection(this.getAttribute('data-section'));
       });
     });
 
     // Open section from URL hash on page load
-    window.addEventListener('DOMContentLoaded', function() {
+    window.addEventListener('DOMContentLoaded', function () {
       var hash = window.location.hash.replace('#', '');
       if (hash) {
         showSection(hash);
@@ -1005,80 +1361,87 @@
       document.getElementById('winLightbox').classList.remove('open');
       document.body.style.overflow = '';
     }
-    document.addEventListener('keydown', function(e) {
+    document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeLightbox();
     });
   </script>
 
 
   <script id="page-transition-js">
-  /* ===== PAGE TRANSITION - door opens on nav click ===== */
-  (function () {
-    var pt = document.getElementById('page-transition');
-    if (!pt) return;
+    /* ===== PAGE TRANSITION - door opens on nav click ===== */
+    (function () {
+      var pt = document.getElementById('page-transition');
+      if (!pt) return;
 
-    var navigating = false;
+      var navigating = false;
 
-    window.addEventListener('pageshow', function () { navigating = false; });
-function runTransition(href) {
-      if (navigating) return;
-      navigating = true;
-      document.dispatchEvent(new CustomEvent("patel:navigating"));
+      function resetTransition() {
+        navigating = false;
+        pt.style.display = 'none';
+        pt.classList.remove('pt-active', 'pt-open');
+      }
+      window.addEventListener('pageshow', resetTransition);
+      document.addEventListener('patel:reset-nav', resetTransition);
+      function runTransition(href) {
+        if (navigating) return;
+        navigating = true;
+        document.dispatchEvent(new CustomEvent("patel:navigating"));
 
-      var _nm = document.querySelector('.nav-menu'); if (_nm && _nm.classList.contains('open')) { _nm.classList.remove('open'); } pt.style.display = 'flex';
+        var _nm = document.querySelector('.nav-menu'); if (_nm && _nm.classList.contains('open')) { _nm.classList.remove('open'); } pt.style.display = 'flex';
 
-      requestAnimationFrame(function () {
         requestAnimationFrame(function () {
-          pt.classList.add('pt-active');
-          setTimeout(function () {
-            pt.classList.add('pt-open');
+          requestAnimationFrame(function () {
+            pt.classList.add('pt-active');
             setTimeout(function () {
-              // Signal index.html to skip its startup door animation
-              if (href === 'index.html' || href.endsWith('/index.html') || href.endsWith('/')) {
-                sessionStorage.setItem('pt_navigated', '1');
-              }
-              if (history.state && history.state.patelOverlay) { window.location.replace(href); } else { window.location.href = href; }
-            }, 1200);
-          }, 200);
+              pt.classList.add('pt-open');
+              setTimeout(function () {
+                // Signal index.html to skip its startup door animation
+                if (href === 'index.html' || href.endsWith('/index.html') || href.endsWith('/')) {
+                  sessionStorage.setItem('pt_navigated', '1');
+                }
+                if (history.state && history.state.patelOverlay) { window.location.replace(href); } else { window.location.href = href; }
+              }, 1200);
+            }, 200);
+          });
         });
+      }
+
+      var links = document.querySelectorAll(
+        'a[href].nav-link, a[href].nav-dropdown-item, ' +
+        'a[href].brand-logo, a[href].footer-link, ' +
+        'a[href][class*="btn"], a[href].mobile-quote-btn, ' +
+        'a[href].inq-open-btn'
+      );
+
+      links.forEach(function (el) {
+        var href = el.getAttribute('href');
+        if (!href || href.charAt(0) === '#' || href === '') return;
+        if (href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
+        if (href.indexOf('http') === 0 && href.indexOf(window.location.hostname) === -1) return;
+
+        el.addEventListener('click', function (e) {
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+          if (window.innerWidth <= 992 && el.closest('.nav-dropdown') && el.classList.contains('nav-link')) return;
+          e.preventDefault();
+          e.stopPropagation();
+          runTransition(href);
+        }, true);
       });
-    }
-
-    var links = document.querySelectorAll(
-      'a[href].nav-link, a[href].nav-dropdown-item, ' +
-      'a[href].brand-logo, a[href].footer-link, ' +
-      'a[href][class*="btn"], a[href].mobile-quote-btn, ' +
-      'a[href].inq-open-btn'
-    );
-
-    links.forEach(function (el) {
-      var href = el.getAttribute('href');
-      if (!href || href.charAt(0) === '#' || href === '') return;
-      if (href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
-      if (href.indexOf('http') === 0 && href.indexOf(window.location.hostname) === -1) return;
-
-      el.addEventListener('click', function (e) {
-        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-        if (window.innerWidth <= 992 && el.closest('.nav-dropdown') && el.classList.contains('nav-link')) return;
-        e.preventDefault();
-        e.stopPropagation();
-        runTransition(href);
-      }, true);
-    });
-  })();
+    })();
   </script>
 
 
   <!-- ======= INQUIRY MODAL ======= -->
-  <div id="inquiry-modal" class="inq-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="inqModalTitle">
+  <div id="inquiry-modal" class="inq-overlay" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="inqModalTitle">
     <div class="inq-box">
       <button class="inq-close" id="inqClose" aria-label="Close">&times;</button>
       <div class="inq-header">
         <svg width="36" height="36" viewBox="0 0 100 100" fill="none">
-          <rect width="100" height="100" rx="20" fill="#101B3D" stroke="#D6B36A" stroke-width="4"/>
-          <rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#D6B36A" stroke-width="6"/>
-          <line x1="50" y1="13" x2="50" y2="87" stroke="#D6B36A" stroke-width="4.5"/>
-          <line x1="13" y1="50" x2="87" y2="50" stroke="#D6B36A" stroke-width="4.5"/>
+          <rect width="100" height="100" rx="20" fill="#101B3D" stroke="#D6B36A" stroke-width="4" />
+          <rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#D6B36A" stroke-width="6" />
+          <line x1="50" y1="13" x2="50" y2="87" stroke="#D6B36A" stroke-width="4.5" />
+          <line x1="13" y1="50" x2="87" y2="50" stroke="#D6B36A" stroke-width="4.5" />
         </svg>
         <div>
           <h2 id="inqModalTitle" class="inq-title">Make an Enquiry</h2>
@@ -1137,19 +1500,28 @@ function runTransition(href) {
         </div>
         <div class="inq-field">
           <label for="inqMsg">Message / Additional Details</label>
-          <textarea id="inqMsg" name="message" rows="4" placeholder="Tell us about your project, measurements, preferences..."></textarea>
+          <textarea id="inqMsg" name="message" rows="4"
+            placeholder="Tell us about your project, measurements, preferences..."></textarea>
         </div>
         <button type="submit" class="inq-submit">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+          </svg>
           Send Enquiry
         </button>
-        <p class="inq-privacy">By submitting, you agree to be contacted by Patel Windows &amp; Doors Ltd regarding your enquiry.</p>
+        <p class="inq-privacy">By submitting, you agree to be contacted by Patel Windows &amp; Doors Ltd regarding your
+          enquiry.</p>
       </form>
       <div id="inqSuccess" class="inq-success" style="display:none;">
-        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#D6B36A" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#D6B36A" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="9 12 11 14 15 10" />
+        </svg>
         <h3>Enquiry Sent!</h3>
         <p>Thank you! We will contact you within 24 hours.</p>
-        <button class="inq-submit" onclick="document.getElementById('inquiry-modal').classList.remove('inq-open');document.body.style.overflow='';">Close</button>
+        <button class="inq-submit"
+          onclick="document.getElementById('inquiry-modal').classList.remove('inq-open');document.body.style.overflow='';">Close</button>
       </div>
     </div>
   </div>
@@ -1169,13 +1541,15 @@ function runTransition(href) {
       opacity: 0;
       transition: opacity 0.3s ease;
     }
+
     .inq-overlay.inq-open {
       display: flex;
       opacity: 1;
     }
+
     .inq-box {
       background: linear-gradient(145deg, #152046 0%, #101B3D 100%);
-      border: 1px solid rgba(214,179,106,0.3);
+      border: 1px solid rgba(214, 179, 106, 0.3);
       border-radius: 16px;
       padding: 32px;
       width: 100%;
@@ -1183,57 +1557,97 @@ function runTransition(href) {
       max-height: 90vh;
       overflow-y: auto;
       position: relative;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
       animation: inqSlideUp 0.35s ease;
     }
+
     @keyframes inqSlideUp {
-      from { transform: translateY(30px); opacity: 0; }
-      to   { transform: translateY(0);    opacity: 1; }
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
     }
+
     .inq-close {
       position: absolute;
-      top: 14px; right: 16px;
-      background: none; border: none;
-      color: rgba(214,179,106,0.7);
-      font-size: 1.8rem; cursor: pointer;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: rgba(214, 179, 106, 0.7);
+      font-size: 1.8rem;
+      cursor: pointer;
       line-height: 1;
       transition: color 0.2s;
     }
-    .inq-close:hover { color: #D6B36A; }
+
+    .inq-close:hover {
+      color: #D6B36A;
+    }
+
     .inq-header {
       display: flex;
       align-items: center;
       gap: 14px;
       margin-bottom: 24px;
       padding-bottom: 18px;
-      border-bottom: 1px solid rgba(214,179,106,0.2);
+      border-bottom: 1px solid rgba(214, 179, 106, 0.2);
     }
+
     .inq-title {
       font-size: 1.3rem;
       font-weight: 700;
       color: #D6B36A;
       margin: 0 0 2px;
     }
+
     .inq-sub {
       font-size: 0.82rem;
-      color: rgba(200,208,224,0.65);
+      color: rgba(200, 208, 224, 0.65);
       margin: 0;
     }
-    .inq-form { display: flex; flex-direction: column; gap: 16px; }
-    .inq-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 480px) { .inq-row { grid-template-columns: 1fr; } }
-    .inq-field { display: flex; flex-direction: column; gap: 6px; }
+
+    .inq-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .inq-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .inq-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .inq-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     .inq-field label {
       font-size: 0.82rem;
       font-weight: 600;
       color: #C8D0E0;
       letter-spacing: 0.03em;
     }
+
     .inq-field input,
     .inq-field select,
     .inq-field textarea {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(214,179,106,0.25);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(214, 179, 106, 0.25);
       border-radius: 8px;
       color: #fff;
       padding: 10px 14px;
@@ -1242,15 +1656,32 @@ function runTransition(href) {
       outline: none;
       transition: border-color 0.2s;
     }
+
     .inq-field input:focus,
     .inq-field select:focus,
     .inq-field textarea:focus {
       border-color: #D6B36A;
-      background: rgba(214,179,106,0.07);
+      background: rgba(214, 179, 106, 0.07);
     }
-    .inq-field select option { background: #101B3D; color: #fff; }
-    .inq-field select optgroup { background: #0a1430; color: #D6B36A; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.05em; }
-    .inq-field textarea { resize: vertical; min-height: 90px; }
+
+    .inq-field select option {
+      background: #101B3D;
+      color: #fff;
+    }
+
+    .inq-field select optgroup {
+      background: #0a1430;
+      color: #D6B36A;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+    }
+
+    .inq-field textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
     .inq-submit {
       display: flex;
       align-items: center;
@@ -1267,13 +1698,19 @@ function runTransition(href) {
       transition: transform 0.2s, box-shadow 0.2s;
       margin-top: 4px;
     }
-    .inq-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(214,179,106,0.35); }
+
+    .inq-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(214, 179, 106, 0.35);
+    }
+
     .inq-privacy {
       font-size: 0.74rem;
-      color: rgba(200,208,224,0.45);
+      color: rgba(200, 208, 224, 0.45);
       text-align: center;
       margin: 0;
     }
+
     .inq-success {
       text-align: center;
       padding: 20px 0;
@@ -1282,60 +1719,69 @@ function runTransition(href) {
       align-items: center;
       gap: 12px;
     }
-    .inq-success h3 { color: #D6B36A; font-size: 1.4rem; margin: 0; }
-    .inq-success p  { color: #C8D0E0; margin: 0; }
+
+    .inq-success h3 {
+      color: #D6B36A;
+      font-size: 1.4rem;
+      margin: 0;
+    }
+
+    .inq-success p {
+      color: #C8D0E0;
+      margin: 0;
+    }
   </style>
 
   <script id="inquiry-modal-js">
-  (function(){
-    var modal   = document.getElementById('inquiry-modal');
-    var form    = document.getElementById('inquiryForm');
-    var success = document.getElementById('inqSuccess');
-    var closeBtn= document.getElementById('inqClose');
-    if (!modal) return;
+    (function () {
+      var modal = document.getElementById('inquiry-modal');
+      var form = document.getElementById('inquiryForm');
+      var success = document.getElementById('inqSuccess');
+      var closeBtn = document.getElementById('inqClose');
+      if (!modal) return;
 
-    function openModal() {
-      modal.style.display = 'flex';
-      requestAnimationFrame(function(){
-        modal.classList.add('inq-open');
+      function openModal() {
+        modal.style.display = 'flex';
+        requestAnimationFrame(function () {
+          modal.classList.add('inq-open');
+        });
+        document.body.style.overflow = 'hidden';
+      }
+      function closeModal() {
+        modal.classList.remove('inq-open');
+        setTimeout(function () { modal.style.display = 'none'; }, 300);
+        document.body.style.overflow = '';
+      }
+
+      // Open on all Inquiry buttons
+      document.querySelectorAll('.inq-open-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          openModal();
+        });
       });
-      document.body.style.overflow = 'hidden';
-    }
-    function closeModal() {
-      modal.classList.remove('inq-open');
-      setTimeout(function(){ modal.style.display = 'none'; }, 300);
-      document.body.style.overflow = '';
-    }
 
-    // Open on all Inquiry buttons
-    document.querySelectorAll('.inq-open-btn').forEach(function(btn){
-      btn.addEventListener('click', function(e){
-        e.preventDefault();
-        openModal();
-      });
-    });
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
 
-    closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
-    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
-
-    if (form) {
-      form.addEventListener('submit', function(e){
-        e.preventDefault();
-        // Basic validation
-        var name  = document.getElementById('inqName').value.trim();
-        var phone = document.getElementById('inqPhone').value.trim();
-        var email = document.getElementById('inqEmail').value.trim();
-        if (!name || !phone || !email) {
-          alert('Please fill in Name, Phone and Email fields.');
-          return;
-        }
-        // Show success
-        form.style.display = 'none';
-        success.style.display = 'flex';
-      });
-    }
-  })();
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          // Basic validation
+          var name = document.getElementById('inqName').value.trim();
+          var phone = document.getElementById('inqPhone').value.trim();
+          var email = document.getElementById('inqEmail').value.trim();
+          if (!name || !phone || !email) {
+            alert('Please fill in Name, Phone and Email fields.');
+            return;
+          }
+          // Show success
+          form.style.display = 'none';
+          success.style.display = 'flex';
+        });
+      }
+    })();
   </script>
 
 
@@ -1417,5 +1863,5 @@ function runTransition(href) {
 
   <script src="js/back-nav.js"></script>
 </body>
-</html>
 
+</html>
