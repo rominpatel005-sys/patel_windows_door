@@ -36,13 +36,14 @@
     var fabTrigger = document.getElementById('fabTrigger');
     var fabLogo = document.getElementById('fabLogoIcon');
     var fabClose = document.getElementById('fabCloseIcon');
-    if (fabOptions) fabOptions.classList.remove('open');
+    var fabDefaultOpen = fabOptions && fabOptions.getAttribute('data-default-open') === 'true';
+    if (fabOptions) fabOptions.classList.toggle('open', Boolean(fabDefaultOpen));
     if (fabTrigger) {
-      fabTrigger.classList.remove('active');
-      fabTrigger.setAttribute('aria-expanded', 'false');
+      fabTrigger.classList.toggle('active', Boolean(fabDefaultOpen));
+      fabTrigger.setAttribute('aria-expanded', fabDefaultOpen ? 'true' : 'false');
     }
-    if (fabLogo) fabLogo.style.display = 'block';
-    if (fabClose) fabClose.style.display = 'none';
+    if (fabLogo) fabLogo.style.display = fabDefaultOpen ? 'none' : 'block';
+    if (fabClose) fabClose.style.display = fabDefaultOpen ? 'block' : 'none';
 
     var intro = document.getElementById('door-intro');
     if (intro && (forceRemoveIntro || isBackForwardNavigation())) {

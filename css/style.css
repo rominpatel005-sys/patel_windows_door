@@ -2134,6 +2134,13 @@ ul {
   margin-bottom: 60px;
 }
 
+@media (min-width: 993px) {
+  .footer-top:has(> :nth-child(2):last-child) {
+    grid-template-columns: 0.9fr 1.6fr;
+    align-items: start;
+  }
+}
+
 .footer-brand p {
   margin-top: 18px;
   font-size: 0.9rem;
@@ -2177,6 +2184,93 @@ ul {
   color: var(--gold-primary);
   flex-shrink: 0;
   margin-top: 3px;
+}
+
+.site-footer .footer-heading {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+}
+
+.site-footer .contact-item {
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.site-footer .contact-item svg {
+  width: 26px;
+  height: 26px;
+  margin-top: 6px;
+}
+
+.footer-contact-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.footer-contact-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(214, 179, 106, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.footer-contact-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-primary);
+  background: rgba(214, 179, 106, 0.12);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  color: #fff;
+}
+
+.footer-contact-btn .fcb-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(214, 179, 106, 0.14);
+  color: var(--gold-primary);
+  flex-shrink: 0;
+}
+
+.footer-contact-btn.footer-contact-whatsapp {
+  border-color: rgba(37, 211, 102, 0.45);
+  background: rgba(37, 211, 102, 0.12);
+}
+
+.footer-contact-btn.footer-contact-whatsapp:hover {
+  border-color: #25D366;
+  background: rgba(37, 211, 102, 0.22);
+}
+
+.footer-contact-btn.footer-contact-whatsapp .fcb-icon {
+  background: rgba(37, 211, 102, 0.2);
+  color: #4ade80;
+}
+
+.footer-contact-btn .fcb-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+
+.footer-contact-btn.footer-contact-whatsapp .fcb-title {
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .footer-contact-actions {
+    grid-template-columns: 1fr;
+  }
 }
 
 .footer-bottom {
