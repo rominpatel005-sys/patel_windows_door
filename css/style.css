@@ -4386,3 +4386,200 @@ ul {
     height: auto;
   }
 }
+
+/* ============================================================
+   WARRANTY & QUALITY GUARANTEE BANNER (HOME PAGE)
+============================================================ */
+.warranty-showcase-section {
+  padding: 64px 0 36px;
+  background: linear-gradient(180deg, #070d1f 0%, #0d1736 100%);
+  position: relative;
+}
+
+.warranty-showcase-card {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 44px;
+  align-items: center;
+  padding: 42px;
+  border-radius: 22px;
+  background: radial-gradient(circle at top left, rgba(214, 179, 106, 0.12), transparent 52%),
+    linear-gradient(145deg, rgba(16, 27, 61, 0.95), rgba(9, 16, 38, 0.98));
+  border: 1px solid rgba(214, 179, 106, 0.28);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.42);
+}
+
+.warranty-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(214, 179, 106, 0.12);
+  border: 1px solid rgba(214, 179, 106, 0.35);
+  color: var(--gold-primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.warranty-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #fff;
+  margin: 0 0 16px;
+}
+
+.warranty-highlight {
+  display: inline-block;
+  color: var(--gold-primary);
+}
+
+.warranty-lead {
+  color: rgba(215, 224, 240, 0.84);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0 0 24px;
+}
+
+.warranty-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.warranty-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(214, 179, 106, 0.2);
+}
+
+.warranty-pillar .wp-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: rgba(214, 179, 106, 0.14);
+  color: var(--gold-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.warranty-pillar .wp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.warranty-pillar .wp-body strong {
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.warranty-pillar .wp-body span {
+  color: rgba(200, 212, 234, 0.72);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.warranty-footnote {
+  font-size: 0.76rem;
+  color: rgba(190, 204, 228, 0.55);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.warranty-photo-frame {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(214, 179, 106, 0.4);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+  background: #0b132b;
+}
+
+.warranty-photo-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.warranty-seal-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: rgba(10, 18, 41, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(214, 179, 106, 0.65);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.warranty-seal-badge .wsb-top {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.warranty-seal-badge .wsb-num {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--gold-primary);
+}
+
+.warranty-seal-badge .wsb-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #fff;
+  margin-top: 2px;
+}
+
+@media (max-width: 992px) {
+  .warranty-showcase-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 28px;
+  }
+
+  .warranty-visual-col {
+    order: -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .warranty-showcase-section {
+    padding: 40px 0 24px;
+  }
+
+  .warranty-showcase-card {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+
+  .warranty-pillars {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .warranty-pillar {
+    flex-direction: row;
+    align-items: center;
+  }
+}
