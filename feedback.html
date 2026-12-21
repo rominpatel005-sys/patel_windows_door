@@ -457,6 +457,7 @@
   </a>
 
   <script src="js/main.js"></script>
+  <script src="js/inquiries.js"></script>
   <script>
     // ===== STAR RATING =====
     (function () {
@@ -495,7 +496,11 @@
       }
 
       // Build feedback object (no name/email)
-      var product = document.getElementById('fbProduct').value;
+      var productEl = document.getElementById('fbProduct');
+      var product = productEl ? productEl.value : '';
+      var productLabel = (productEl && productEl.selectedIndex >= 0 && productEl.value)
+        ? productEl.options[productEl.selectedIndex].textContent.trim()
+        : 'General Service';
       var message = document.getElementById('fbMessage').value.trim();
       var recommend = document.querySelector('input[name="fbRecommend"]:checked');
 
@@ -516,9 +521,36 @@
         localStorage.setItem('patel_feedbacks', JSON.stringify(stored));
       } catch (err) { }
 
-      document.getElementById('feedbackForm').style.display = 'none';
-      document.getElementById('fbThanks').style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      var form = document.getElementById('feedbackForm');
+      var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+      var origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending Feedback...';
+      }
+
+      function showThanks() {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origBtnHtml;
+        }
+        if (form) form.style.display = 'none';
+        document.getElementById('fbThanks').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      if (window.PatelInquiries && typeof window.PatelInquiries.sendFeedback === 'function') {
+        window.PatelInquiries.sendFeedback({
+          product: entry.product,
+          productLabel: productLabel,
+          rating: entry.rating,
+          recommend: entry.recommend,
+          message: entry.message,
+          date: entry.date
+        }).then(showThanks);
+      } else {
+        showThanks();
+      }
     }
   </script>
 

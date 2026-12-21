@@ -43,20 +43,7 @@
     return list;
   }
 
-  function sendToGmail(entry) {
-    var payload = {
-      name: entry.name,
-      phone: entry.phone,
-      email: entry.email,
-      product: entry.product,
-      message: entry.message || '(No additional details)',
-      source_page: entry.page || window.location.pathname,
-      _subject: 'New Inquiry: ' + entry.product + ' — ' + entry.name,
-      _replyto: entry.email,
-      _template: 'table',
-      _captcha: 'false'
-    };
-
+  function postToFormSubmit(payload) {
     return fetch(FORMSUBMIT_URL, {
       method: 'POST',
       headers: {
@@ -68,6 +55,43 @@
       return res.json().catch(function () { return { ok: res.ok }; });
     }).catch(function () {
       return { ok: false };
+    });
+  }
+
+  function sendToGmail(entry) {
+    return postToFormSubmit({
+      name: entry.name,
+      phone: entry.phone,
+      email: entry.email,
+      product: entry.product,
+      message: entry.message || '(No additional details)',
+      source_page: entry.page || window.location.pathname,
+      _subject: 'New Inquiry: ' + entry.product + ' — ' + entry.name,
+      _replyto: entry.email,
+      _template: 'table',
+      _captcha: 'false'
+    });
+  }
+
+  function sendFeedbackEmail(entry) {
+    var recMap = {
+      yes: 'Yes, definitely!',
+      maybe: 'Maybe',
+      no: 'Not sure'
+    };
+    var productLabel = entry.productLabel || entry.product || 'General Service';
+    var ratingNum = entry.rating || 0;
+    return postToFormSubmit({
+      type: 'Customer Feedback',
+      product: productLabel,
+      rating: ratingNum + ' / 5 Stars',
+      recommend: recMap[entry.recommend] || 'Not specified',
+      feedback: entry.message || '(No feedback message)',
+      date: entry.date || '',
+      source_page: 'feedback.html',
+      _subject: 'New Customer Feedback (' + ratingNum + '/5 Stars) — ' + productLabel,
+      _template: 'table',
+      _captcha: 'false'
     });
   }
 
@@ -315,6 +339,7 @@
 
   window.PatelInquiries = {
     submit: submitAndRecord,
+    sendFeedback: sendFeedbackEmail,
     getAll: getInquiries,
     render: function () {
       if (typeof window.renderInquiriesSection === 'function') window.renderInquiriesSection();
