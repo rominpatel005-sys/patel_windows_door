@@ -620,7 +620,20 @@
         submitBtn.disabled = true;
         submitBtn.textContent = 'Transmitting Architectural Spec...';
 
-        setTimeout(() => {
+        const nameInput = document.getElementById('clientName') || document.getElementById('contactName');
+        const emailInput = document.getElementById('clientEmail') || document.getElementById('contactEmail');
+        const phoneInput = document.getElementById('clientPhone') || document.getElementById('contactPhone');
+        const countryInput = document.getElementById('clientCountry') || document.getElementById('contactCountry');
+        const sysSelect = document.getElementById('quoteSystem') || document.getElementById('contactSystem');
+        const notesInput = document.getElementById('quoteNotes') || document.getElementById('contactNotes');
+
+        const selectedText = sysSelect && sysSelect.selectedIndex >= 0
+          ? sysSelect.options[sysSelect.selectedIndex].textContent.trim()
+          : 'General Inquiry';
+        const countryText = countryInput && countryInput.value ? ` [${countryInput.value}]` : '';
+        const notesText = notesInput ? notesInput.value.trim() : '';
+
+        const finishUI = () => {
           submitBtn.textContent = '✓ Inquiry Sent Successfully!';
           submitBtn.style.background = '#10b981';
           submitBtn.style.color = '#ffffff';
@@ -635,7 +648,19 @@
             form.reset();
             if (fileMsg) fileMsg.textContent = 'Drag and drop Architectural Blueprint / CAD (DWG, PDF, ZIP) or click to browse';
           }, 1800);
-        }, 1200);
+        };
+
+        if (window.PatelInquiries && typeof window.PatelInquiries.submit === 'function') {
+          window.PatelInquiries.submit({
+            name: nameInput ? nameInput.value : '',
+            email: emailInput ? emailInput.value : '',
+            phone: phoneInput ? phoneInput.value : '',
+            product: selectedText,
+            message: (notesText + countryText).trim()
+          }).then(finishUI);
+        } else {
+          setTimeout(finishUI, 900);
+        }
       });
     }
   }

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -28,7 +28,7 @@
     rel="stylesheet">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=6">
 
 </head>
 
@@ -618,7 +618,7 @@
         overflow: hidden !important;
       }
 
-      /* Scene sizing for mobile Ã¢â‚¬â€ let flex center it */
+      /* Scene sizing for mobile -- let flex center it */
       .di-scene {
         position: relative !important;
         top: auto !important;
@@ -701,8 +701,15 @@
       var intro = document.getElementById('door-intro');
       if (!intro) return;
 
-      // If navigated via page-transition animation, skip startup door intro
-      if (sessionStorage.getItem('pt_navigated') === '1') {
+      var isBackForward = false;
+      try {
+        var navEntries = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation');
+        if (navEntries && navEntries.length && navEntries[0].type === 'back_forward') isBackForward = true;
+        else if (window.performance && performance.navigation && performance.navigation.type === 2) isBackForward = true;
+      } catch (e) { }
+
+      // If navigated via page-transition animation or browser Back/Forward, skip startup door intro
+      if (sessionStorage.getItem('pt_navigated') === '1' || isBackForward) {
         sessionStorage.removeItem('pt_navigated');
         if (intro.parentNode) intro.parentNode.removeChild(intro);
         document.body.style.overflow = '';
@@ -808,6 +815,8 @@
             <a href="doors.html#composite-doors" class="nav-dropdown-item"><span class="item-num">2</span> Composite
               Doors</a>
             <a href="doors.html#bifold-doors" class="nav-dropdown-item"><span class="item-num">3</span> Bifold Doors</a>
+            <a href="doors.html#french-doors" class="nav-dropdown-item"><span class="item-num">4</span> French Doors</a>
+            <a href="doors.html#patio-doors" class="nav-dropdown-item"><span class="item-num">5</span> Patio Doors</a>
           </div>
         </div>
         <div class="nav-dropdown">
@@ -909,7 +918,7 @@
               property.
             </p>
             <p class="hero-split-p sub">
-              Whether youÃ¢â‚¬â„¢re upgrading your existing windows, choosing a stunning new composite front door,
+              Whether you&rsquo;re upgrading your existing windows, choosing a stunning new composite front door,
               installing
               modern aluminium frames, creating the perfect indoor-outdoor space with bifold doors or adding natural
               light with a beautiful roof lantern, we have the right solution for your home.
@@ -939,7 +948,7 @@
                   <span class="service-bullet-icon">&bull;</span>
                   <div class="service-content">
                     <strong class="service-name">Composite Doors</strong> &ndash; <span class="service-desc">Beautiful,
-                      secure and durable entrance doors to enhance your homeÃ¢â‚¬â„¢s appearance.</span>
+                      secure and durable entrance doors to enhance your home&rsquo;s appearance.</span>
                   </div>
                 </li>
                 <li class="hero-service-item">
@@ -1030,7 +1039,7 @@
                   <div class="h3s-label">Composite Doors</div>
                 </div>
                 <div class="h3s-slide">
-                  <img src="IMG/door/upcv/1.jpeg" alt="uPVC Doors" loading="lazy">
+                  <img src="assets/images/products/single-upvc-1.jpg" alt="uPVC Doors" loading="lazy">
                   <div class="h3s-label">uPVC Doors</div>
                 </div>
                 <div class="h3s-slide">
@@ -1038,12 +1047,24 @@
                   <div class="h3s-label">Bifold Doors</div>
                 </div>
                 <div class="h3s-slide">
-                  <img src="IMG/roofing/roof lanterns/1.jpeg" alt="Roof Lanterns 2" loading="lazy">
+                  <img src="assets/images/products/french-1.jpg" alt="French Doors" loading="lazy">
+                  <div class="h3s-label">French Doors</div>
+                </div>
+                <div class="h3s-slide">
+                  <img src="assets/images/products/patio-1.jpg" alt="Patio Doors" loading="lazy">
+                  <div class="h3s-label">Patio Doors</div>
+                </div>
+                <div class="h3s-slide">
+                  <img src="IMG/roofing/roof lanterns/1.jpeg" alt="Roof Lanterns" loading="lazy">
                   <div class="h3s-label">Roof Lanterns</div>
                 </div>
                 <div class="h3s-slide">
-                  <img src="IMG/roofing/conservatories/1.jpeg" alt="Conservatories" loading="lazy">
+                  <img src="IMG/roofing/conservatory/1.jpeg" alt="Conservatories" loading="lazy">
                   <div class="h3s-label">Conservatories</div>
+                </div>
+                <div class="h3s-slide">
+                  <img src="images/fascia-gallery-1.jpg" alt="Fascia &amp; Gutterings" loading="lazy">
+                  <div class="h3s-label">Fascia &amp; Gutterings</div>
                 </div>
               </div>
               <button class="h3s-btn h3s-prev" id="h3sPrev" aria-label="Previous slide">&#8249;</button>
@@ -1060,7 +1081,7 @@
             <div class="hero-3d-slider" id="heroSlider2">
               <div class="h3s-track" id="h3sTrack2">
                 <div class="h3s-slide">
-                  <img src="IMG/windows/Flush casement/1.png" alt="Flush Casement Windows" loading="lazy">
+                  <img src="IMG/windows/Flush Casement/1.png" alt="Flush Casement Windows" loading="lazy">
                   <div class="h3s-label">Flush Casement Windows</div>
                 </div>
                 <div class="h3s-slide">
@@ -1072,11 +1093,15 @@
                   <div class="h3s-label">Aluminium Windows</div>
                 </div>
                 <div class="h3s-slide">
-                  <img src="IMG/door/upcv/2.jpeg" alt="uPVC Doors" loading="lazy">
+                  <img src="assets/images/products/single-upvc-2.jpg" alt="uPVC Doors" loading="lazy">
                   <div class="h3s-label">uPVC Doors</div>
                 </div>
                 <div class="h3s-slide">
-                  <img src="IMG/roofing/conservatories/2.jpeg" alt="Conservatories" loading="lazy">
+                  <img src="assets/images/products/patio-2.jpg" alt="Patio Doors" loading="lazy">
+                  <div class="h3s-label">Patio Doors</div>
+                </div>
+                <div class="h3s-slide">
+                  <img src="IMG/roofing/conservatory/2.jpeg" alt="Conservatories" loading="lazy">
                   <div class="h3s-label">Conservatories</div>
                 </div>
               </div>
@@ -1218,12 +1243,20 @@
                   <div class="h3s-label">Composite Doors</div>
                 </div>
                 <div class="h3s-slide">
-                  <img src="IMG/door/upcv/3.jpeg" alt="uPVC Doors" loading="lazy">
+                  <img src="assets/images/products/single-upvc-3.jpg" alt="uPVC Doors" loading="lazy">
                   <div class="h3s-label">uPVC Doors</div>
                 </div>
                 <div class="h3s-slide">
-                  <img src="IMG/roofing/conservatories/3.jpeg" alt="Conservatories" loading="lazy">
+                  <img src="assets/images/products/french-3.jpg" alt="French Doors" loading="lazy">
+                  <div class="h3s-label">French Doors</div>
+                </div>
+                <div class="h3s-slide">
+                  <img src="IMG/roofing/conservatory/3.jpeg" alt="Conservatories" loading="lazy">
                   <div class="h3s-label">Conservatories</div>
+                </div>
+                <div class="h3s-slide">
+                  <img src="images/fascia-gallery-2.jpg" alt="Fascia, Soffits &amp; Guttering" loading="lazy">
+                  <div class="h3s-label">Fascia &amp; Gutterings</div>
                 </div>
               </div>
               <button class="h3s-btn h3s-prev" id="h3sPrev4" aria-label="Previous">&#8249;</button>
@@ -1255,6 +1288,102 @@
       </div>
     </section>
 
+    <!-- ================= WARRANTY & QUALITY GUARANTEE BANNER ================= -->
+    <section class="warranty-showcase-section" id="warranty-guarantee" aria-labelledby="warrantyHeading">
+      <div class="container">
+        <div class="warranty-showcase-card">
+          <div class="warranty-content-col">
+            <div class="warranty-eyebrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+              <span>Patel Protection Promise</span>
+            </div>
+
+            <h2 id="warrantyHeading" class="warranty-title">
+              Crafted to Last. Backed by Up to
+              <span class="warranty-highlight">10 Years Guarantee</span>
+            </h2>
+
+            <p class="warranty-lead">
+              Precision-supplied doors &amp; windows fitted by experienced installers, paired with dependable UK
+              aftercare for lasting security, weather resistance and thermal efficiency.
+            </p>
+
+            <div class="warranty-pillars">
+              <div class="warranty-pillar">
+                <div class="wp-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                    </polygon>
+                  </svg>
+                </div>
+                <div class="wp-body">
+                  <strong>Built-to-Last Profiles</strong>
+                  <span>Multi-point locking &amp; weather-sealed frames</span>
+                </div>
+              </div>
+
+              <div class="warranty-pillar">
+                <div class="wp-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+                    </path>
+                  </svg>
+                </div>
+                <div class="wp-body">
+                  <strong>Specialist Fitting</strong>
+                  <span>Clean, FENSA-compliant workmanship</span>
+                </div>
+              </div>
+
+              <div class="warranty-pillar">
+                <div class="wp-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                </div>
+                <div class="wp-body">
+                  <strong>Written Cover</strong>
+                  <span>Clear warranty terms on product &amp; fitting*</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="warranty-actions">
+              <button type="button" class="btn btn-primary" data-open-modal="quoteModal">Request Free Quote</button>
+              <button type="button" class="btn btn-outline inq-open-btn">Quick Enquiry</button>
+            </div>
+
+            <p class="warranty-footnote">
+              *Warranty duration depends on product system, glazing specification &amp; hardware, detailed in your final
+              written quotation.
+            </p>
+          </div>
+
+          <div class="warranty-visual-col">
+            <div class="warranty-photo-frame">
+              <img src="assets/images/warranty-showcase.jpg"
+                alt="Patel Windows and Doors Ltd anthracite grey composite front door and matching architectural casement windows"
+                loading="lazy">
+              <div class="warranty-seal-badge">
+                <span class="wsb-top">UP TO</span>
+                <span class="wsb-num">10 YRS</span>
+                <span class="wsb-sub">Warranty Cover*</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
 
     <!-- ================= DOOR & WINDOW REPLACEMENT SERVICES ================= -->
     <section class="replacement-section" id="performance">
@@ -1265,7 +1394,7 @@
           <p>Looking to upgrade your doors and windows? We provide professional door and window replacement services,
             offering quality workmanship, reliable service, and complete peace of mind.</p>
           <p>We take pride in delivering high-quality installations using carefully selected materials to improve your
-            propertyÃ¢â‚¬â„¢s appearance, security, energy efficiency, and comfort.</p>
+            property&rsquo;s appearance, security, energy efficiency, and comfort.</p>
         </div>
 
         <div class="replacement-benefits">
@@ -1282,7 +1411,7 @@
               long-lasting results.</li>
             <li><strong>Energy Efficiency:</strong> Modern doors and windows can help reduce heat loss and improve
               insulation.</li>
-            <li><strong>Enhanced Security:</strong> Upgrade your propertyÃ¢â‚¬â„¢s security with modern, secure door and
+            <li><strong>Enhanced Security:</strong> Upgrade your property&rsquo;s security with modern, secure door and
               window
               systems.</li>
             <li><strong>Clean &amp; Tidy Workmanship:</strong> We respect your home and leave the work area clean and
@@ -1551,6 +1680,111 @@
       window.addEventListener('storage', render);
     })();
   </script>
+
+  <!-- ===== CUSTOMER INQUIRIES & PRODUCT FILTER SECTION ===== -->
+  <section id="inquiries-section"
+    style="padding:90px 0 85px; background:linear-gradient(180deg,#0d1835 0%,#080f20 100%); border-top:1px solid rgba(214,179,106,0.12); position:relative; overflow:hidden;">
+    <div
+      style="position:absolute;top:-70px;right:-70px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(214,179,106,0.06) 0%,transparent 70%);pointer-events:none;">
+    </div>
+    <div class="container" style="position:relative;z-index:1;">
+
+      <!-- Header -->
+      <div style="text-align:center;margin-bottom:44px;">
+        <span
+          style="display:inline-block;background:rgba(214,179,106,0.12);border:1px solid rgba(214,179,106,0.3);color:#D6B36A;font-size:0.78rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:6px 18px;border-radius:20px;margin-bottom:16px;">Customer
+          Inquiries</span>
+        <h2
+          style="font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,4vw,2.7rem);font-weight:800;color:#fff;margin:0 0 12px;">
+          All Product <span style="color:#D6B36A;">Inquiries</span></h2>
+        <p style="color:rgba(200,210,230,0.68);font-size:0.98rem;max-width:560px;margin:0 auto;">Select any product
+          below to view how many inquiries have been submitted and inspect inquiry details.</p>
+      </div>
+
+      <!-- Filter + Live Counters Bar -->
+      <div
+        style="background:rgba(255,255,255,0.03);border:1px solid rgba(214,179,106,0.22);border-radius:16px;padding:22px 24px;margin-bottom:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;">
+        <div style="flex:1 1 280px;min-width:220px;">
+          <label for="inqFilterProduct"
+            style="display:block;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#D6B36A;margin-bottom:8px;">Filter
+            by Product</label>
+          <select id="inqFilterProduct"
+            style="width:100%;max-width:360px;background:#0f1938;border:1px solid rgba(214,179,106,0.35);border-radius:10px;color:#fff;padding:11px 14px;font-size:0.92rem;font-family:inherit;outline:none;cursor:pointer;">
+            <option value="ALL">All Products</option>
+            <optgroup label="Windows">
+              <option value="uPVC Windows">uPVC Windows</option>
+              <option value="Aluminium Windows">Aluminium Windows</option>
+              <option value="Timber Windows">Timber Windows</option>
+              <option value="Flush Casement Windows">Flush Casement Windows</option>
+              <option value="Tilt &amp; Turn Windows">Tilt &amp; Turn Windows</option>
+              <option value="Bay &amp; Bow Windows">Bay &amp; Bow Windows</option>
+            </optgroup>
+            <optgroup label="Doors">
+              <option value="Composite Doors">Composite Doors</option>
+              <option value="uPVC Doors">uPVC Doors</option>
+              <option value="Bifold Doors">Bifold Doors</option>
+              <option value="French Doors">French Doors</option>
+              <option value="Patio Doors">Patio Doors</option>
+              <option value="Aluminium Doors">Aluminium Doors</option>
+            </optgroup>
+            <optgroup label="Conservatories &amp; Roofing">
+              <option value="Conservatories">Conservatories</option>
+              <option value="Roof Lanterns">Roof Lanterns</option>
+              <option value="Orangeries">Orangeries</option>
+            </optgroup>
+            <optgroup label="Glass">
+              <option value="Double Glazing">Double Glazing</option>
+              <option value="Triple Glazing">Triple Glazing</option>
+              <option value="Patterned Glass">Patterned Glass</option>
+            </optgroup>
+            <optgroup label="Fascia &amp; Gutterings">
+              <option value="Fascia Boards">Fascia Boards</option>
+              <option value="Guttering">Guttering</option>
+              <option value="Soffits">Soffits</option>
+            </optgroup>
+            <optgroup label="Other">
+              <option value="General Inquiry">General Inquiry</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+          <div style="text-align:center;min-width:110px;">
+            <div id="inq-filtered-count"
+              style="font-family:'Outfit',sans-serif;font-size:2.4rem;font-weight:800;color:#D6B36A;line-height:1;">0
+            </div>
+            <div id="inq-filtered-label"
+              style="color:rgba(200,210,230,0.72);font-size:0.78rem;margin-top:4px;font-weight:600;">All Products
+              Inquiries</div>
+          </div>
+          <div style="width:1px;height:46px;background:rgba(214,179,106,0.2);"></div>
+          <div style="text-align:center;min-width:95px;">
+            <div id="inq-total-count"
+              style="font-family:'Outfit',sans-serif;font-size:2.4rem;font-weight:800;color:#fff;line-height:1;">0</div>
+            <div style="color:rgba(200,210,230,0.55);font-size:0.78rem;margin-top:4px;">Total Inquiries</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Per-product clickable summary chips -->
+      <div id="inq-product-breakdown" style="display:none;flex-wrap:wrap;gap:10px;margin-bottom:28px;"></div>
+
+      <!-- Inquiry Cards Grid -->
+      <div id="inq-cards-grid" style="display:none;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;">
+      </div>
+
+      <!-- Empty State -->
+      <div id="inq-empty-state"
+        style="text-align:center;padding:50px 20px;background:rgba(255,255,255,0.02);border:1px dashed rgba(214,179,106,0.22);border-radius:16px;">
+        <div style="font-size:2.4rem;margin-bottom:12px;">&#128233;</div>
+        <h3 id="inq-empty-title" style="color:rgba(255,255,255,0.8);font-size:1.15rem;font-weight:700;margin:0 0 8px;">
+          No Inquiries Yet</h3>
+        <p style="color:rgba(200,210,230,0.5);font-size:0.9rem;margin:0;">Submit an inquiry anytime — it is sent
+          directly to patelwindowsdoor@gmail.com and listed here.</p>
+      </div>
+
+    </div>
+  </section>
   <!-- ================= SITE FOOTER ================= -->
   <footer class="site-footer">
     <div class="container">
@@ -1574,40 +1808,55 @@
         </div>
 
         <div>
-          <h4 class="footer-heading">Architectural Systems</h4>
-          <ul class="footer-links">
-            <li><a href="#windows">Windows</a></li>
-            <li><a href="#doors">Doors</a></li>
-            <li><a href="conservatories.html">Conservatories & Roofing</a></li>
-          </ul>
-        </div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <div class="footer-contact-actions">
+            <a href="https://maps.google.com/?q=119+Macaulay+Road+Luton+LU4+0LP" target="_blank" rel="noopener"
+              class="footer-contact-btn footer-contact-location" aria-label="Open office address in Google Maps">
+              <span class="fcb-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <span class="fcb-title">Location</span>
+            </a>
 
-        <div>
-          <h4 class="footer-heading">Global Export Desk</h4>
-          <div class="contact-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            <span> Office address :
-              119 Macaulay Road
-              Luton
-              LU4 0LP</span>
-          </div>
-          <div class="contact-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-            <span> patelwindowsdoor@gmail.com</span>
-          </div>
-          <div class="contact-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path
-                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-              </path>
-            </svg>
-            <span> + 44 7344168124</span>
+            <a href="mailto:patelwindowsdoor@gmail.com" class="footer-contact-btn footer-contact-email"
+              aria-label="Email patelwindowsdoor@gmail.com">
+              <span class="fcb-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </span>
+              <span class="fcb-title">Email Us</span>
+            </a>
+
+            <a href="tel:+447344168124" class="footer-contact-btn footer-contact-call" aria-label="Call +44 7344168124">
+              <span class="fcb-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg>
+              </span>
+              <span class="fcb-title">Call Us</span>
+            </a>
+
+            <a href="https://wa.me/447344168124?text=Hi%2C%20I%27d%20like%20to%20get%20a%20free%20quote" target="_blank"
+              rel="noopener" class="footer-contact-btn footer-contact-whatsapp"
+              aria-label="Chat on WhatsApp at +44 7344168124">
+              <span class="fcb-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+                </svg>
+              </span>
+              <span class="fcb-title">WhatsApp Us</span>
+            </a>
           </div>
         </div>
       </div>
@@ -1621,256 +1870,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- ================= FLOATING ACTION BUTTONS ================= -->
-
-  <!-- FAB 3D Door Intro Overlay (same as website startup animation) -->
-  <div id="fab-door-overlay" aria-hidden="true" style="display:none;">
-    <div class="di-bg">
-      <div class="di-particle" style="left:10%;animation-delay:0s;"></div>
-      <div class="di-particle" style="left:30%;animation-delay:0.3s;"></div>
-      <div class="di-particle" style="left:55%;animation-delay:0.6s;"></div>
-      <div class="di-particle" style="left:78%;animation-delay:0.1s;"></div>
-      <div class="di-particle" style="left:90%;animation-delay:0.9s;"></div>
-    </div>
-    <div class="pt-scene">
-      <div class="di-floor"></div>
-      <div class="di-step"></div>
-      <div class="di-frame">
-        <div class="di-frame-top"></div>
-        <div class="di-frame-left"></div>
-        <div class="di-frame-right"></div>
-        <div class="di-door di-door-left">
-          <div class="di-door-face">
-            <div class="di-door-inset di-inset-1"></div>
-            <div class="di-door-inset di-inset-2"></div>
-            <div class="di-door-inset di-inset-3"></div>
-            <div class="di-door-inset di-inset-4"></div>
-            <div class="di-door-glass"></div>
-          </div>
-          <div class="di-handle di-handle-r"></div>
-        </div>
-        <div class="di-door di-door-right">
-          <div class="di-door-face">
-            <div class="di-door-inset di-inset-1"></div>
-            <div class="di-door-inset di-inset-2"></div>
-            <div class="di-door-inset di-inset-3"></div>
-            <div class="di-door-inset di-inset-4"></div>
-            <div class="di-door-glass"></div>
-          </div>
-          <div class="di-handle di-handle-l"></div>
-        </div>
-        <div class="di-seam"></div>
-      </div>
-    </div>
-    <div class="di-welcome pt-welcome">
-      <div class="di-welcome-inner">
-        <div class="di-logo-wrap">
-          <svg width="72" height="72" viewBox="0 0 100 100" fill="none">
-            <rect width="100" height="100" rx="20" fill="#101B3D" stroke="#D6B36A" stroke-width="4" />
-            <rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#D6B36A" stroke-width="6" />
-            <line x1="50" y1="13" x2="50" y2="87" stroke="#D6B36A" stroke-width="4.5" />
-            <line x1="13" y1="50" x2="87" y2="50" stroke="#D6B36A" stroke-width="4.5" />
-          </svg>
-        </div>
-        <div class="di-gold-line"></div>
-        <p class="di-sub">&mdash; WELCOME TO &mdash;</p>
-        <h1 class="di-title">Patel Windows<br><span>&amp; Doors Ltd</span></h1>
-        <p class="di-tagline">Quality You Can See &nbsp;&middot;&nbsp; Service You Can Trust</p>
-        <div class="di-gold-line"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FAB Container -->
-  <div class="fab-group" id="fabGroup">
-
-    <!-- Contact Options (hidden by default) -->
-    <div id="fab-options" class="fab-options">
-      <a href="tel:+447123456789" class="fab-btn fab-call" aria-label="Call us">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.4 2 2 0 0 1 3.62 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.29 6.29l1.86-1.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <span class="fab-label">Call Us</span>
-      </a>
-      <a href="mailto:info@patelwindowdoor.co.uk" class="fab-btn fab-email" aria-label="Email us">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        <span class="fab-label">Email Us</span>
-      </a>
-      <a href="https://maps.google.com/?q=119+Macaulay+Road+Luton+LU4+0LP" target="_blank" rel="noopener" class="fab-btn fab-map" aria-label="Location">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span class="fab-label">Location</span>
-      </a>
-      <a href="https://wa.me/447123456789?text=Hi%2C%20I%27d%20like%20to%20get%20a%20free%20quote" target="_blank" rel="noopener" class="fab-btn fab-wa" aria-label="Chat with Patel Desk">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-        <span class="fab-label">Chat with Patel Desk</span>
-      </a>
-    </div>
-
-    <!-- Main Trigger Button -->
-    <button class="fab-trigger" id="fabTrigger" aria-label="Contact options" aria-expanded="false">
-      <span class="fab-trigger-icon" id="fabTriggerIcon">
-        <!-- Patel logo icon -->
-        <svg width="26" height="26" viewBox="0 0 100 100" fill="none" id="fabLogoIcon">
-          <rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#D6B36A" stroke-width="8"/>
-          <line x1="50" y1="13" x2="50" y2="87" stroke="#D6B36A" stroke-width="6"/>
-          <line x1="13" y1="50" x2="87" y2="50" stroke="#D6B36A" stroke-width="6"/>
-        </svg>
-        <!-- Close X (hidden by default) -->
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D6B36A" stroke-width="2.5" stroke-linecap="round" id="fabCloseIcon" style="display:none;">
-          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      </span>
-    </button>
-
-  </div>
-
-  <style>
-  @keyframes fabSlideIn {
-    from { opacity:0; transform:translateX(80px) scale(0.85); }
-    to   { opacity:1; transform:translateX(0) scale(1); }
-  }
-  @keyframes fabPulse {
-    0%,100% { box-shadow:0 0 0 0 rgba(214,179,106,0.5); }
-    50%      { box-shadow:0 0 0 12px rgba(214,179,106,0); }
-  }
-
-  .fab-group {
-    position:fixed; bottom:28px; right:28px;
-    z-index:9999999;
-    display:flex; flex-direction:column; align-items:flex-end; gap:10px;
-    animation: fabSlideIn 0.55s cubic-bezier(0.34,1.56,0.64,1) 0.3s both;
-  }
-
-  /* Options container */
-  .fab-options {
-    display:flex; flex-direction:column; align-items:flex-end; gap:10px;
-    pointer-events:none; opacity:0;
-    transform:translateY(16px) scale(0.95);
-    transition:opacity 0.3s ease, transform 0.35s cubic-bezier(0.34,1.4,0.64,1);
-  }
-  .fab-options.open {
-    pointer-events:auto; opacity:1;
-    transform:translateY(0) scale(1);
-  }
-
-  /* Every contact button */
-  .fab-btn {
-    display:flex; align-items:center; gap:10px;
-    padding:11px 20px 11px 14px; border-radius:50px;
-    font-size:0.87rem; font-weight:700;
-    text-decoration:none; color:#fff;
-    white-space:nowrap; font-family:'Outfit',sans-serif;
-    transition:transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .fab-btn:hover { transform:translateX(-5px); }
-
-  .fab-call  { background:linear-gradient(135deg,#22c55e,#15803d); box-shadow:0 4px 16px rgba(34,197,94,0.4); }
-  .fab-email { background:linear-gradient(135deg,#3b82f6,#1d4ed8); box-shadow:0 4px 16px rgba(59,130,246,0.4); }
-  .fab-map   { background:linear-gradient(135deg,#f97316,#c2410c); box-shadow:0 4px 16px rgba(249,115,22,0.4); }
-  .fab-wa    { background:linear-gradient(135deg,#25D366,#128C7E); box-shadow:0 4px 16px rgba(37,211,102,0.4); }
-  .fab-call:hover  { box-shadow:0 8px 24px rgba(34,197,94,0.6); }
-  .fab-email:hover { box-shadow:0 8px 24px rgba(59,130,246,0.6); }
-  .fab-map:hover   { box-shadow:0 8px 24px rgba(249,115,22,0.6); }
-  .fab-wa:hover    { box-shadow:0 8px 24px rgba(37,211,102,0.6); }
-
-  /* Staggered item animation when opening */
-  .fab-options.open .fab-btn:nth-child(1) { animation:fabSlideIn 0.35s cubic-bezier(0.34,1.4,0.64,1) 0.05s both; }
-  .fab-options.open .fab-btn:nth-child(2) { animation:fabSlideIn 0.35s cubic-bezier(0.34,1.4,0.64,1) 0.12s both; }
-  .fab-options.open .fab-btn:nth-child(3) { animation:fabSlideIn 0.35s cubic-bezier(0.34,1.4,0.64,1) 0.19s both; }
-  .fab-options.open .fab-btn:nth-child(4) { animation:fabSlideIn 0.35s cubic-bezier(0.34,1.4,0.64,1) 0.26s both; }
-
-  /* Main trigger button */
-  .fab-trigger {
-    width:58px; height:58px; border-radius:50%;
-    background:linear-gradient(135deg,#1a2d60,#101B3D);
-    border:2px solid #D6B36A;
-    display:flex; align-items:center; justify-content:center;
-    cursor:pointer;
-    box-shadow:0 4px 20px rgba(0,0,0,0.5);
-    transition:transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-    animation:fabPulse 2.5s ease-in-out 1.5s infinite;
-  }
-  .fab-trigger:hover { transform:scale(1.1); box-shadow:0 8px 28px rgba(214,179,106,0.4); }
-  .fab-trigger.active { background:linear-gradient(135deg,#2a1a40,#1a1040); animation:none; transform:rotate(0deg); }
-
-  @media (max-width:600px) {
-    .fab-group { bottom:16px; right:16px; }
-    .fab-label { display:none; }
-    .fab-btn { width:44px; height:44px; padding:0; justify-content:center; border-radius:50%; }
-    .fab-trigger { width:52px; height:52px; }
-  }
-  </style>
-
-  <script>
-  (function(){
-    var doorOverlay = document.getElementById('fab-door-overlay');
-    var trigger     = document.getElementById('fabTrigger');
-    var options     = document.getElementById('fab-options');
-    var logoIco     = document.getElementById('fabLogoIcon');
-    var closeIco    = document.getElementById('fabCloseIcon');
-    if (!trigger || !doorOverlay) return;
-
-    var isOpen = false;
-    var isAnimating = false;
-
-    function showDoorIntroThenOpen() {
-      if (isAnimating) return;
-      isAnimating = true;
-
-      doorOverlay.classList.remove('pt-active', 'pt-open', 'fab-door-fadeout');
-      doorOverlay.style.display = 'flex';
-      void doorOverlay.offsetWidth;
-
-      requestAnimationFrame(function(){
-        requestAnimationFrame(function(){
-          doorOverlay.classList.add('pt-active');
-          setTimeout(function(){
-            doorOverlay.classList.add('pt-open');
-          }, 250);
-
-          setTimeout(function(){
-            doorOverlay.classList.add('fab-door-fadeout');
-            isOpen = true;
-            options.classList.add('open');
-            trigger.classList.add('active');
-            trigger.setAttribute('aria-expanded','true');
-            if(logoIco)  logoIco.style.display  = 'none';
-            if(closeIco) closeIco.style.display = 'block';
-          }, 2100);
-
-          setTimeout(function(){
-            doorOverlay.style.display = 'none';
-            doorOverlay.classList.remove('pt-active', 'pt-open', 'fab-door-fadeout');
-            isAnimating = false;
-          }, 2750);
-        });
-      });
-    }
-
-    function closeOptions() {
-      isOpen = false;
-      options.classList.remove('open');
-      trigger.classList.remove('active');
-      trigger.setAttribute('aria-expanded','false');
-      if(logoIco)  logoIco.style.display  = 'block';
-      if(closeIco) closeIco.style.display = 'none';
-    }
-
-    trigger.addEventListener('click', function(e){
-      e.stopPropagation();
-      if (isAnimating) return;
-      if (isOpen) { closeOptions(); }
-      else { showDoorIntroThenOpen(); }
-    });
-
-    // Close on outside click
-    document.addEventListener('click', function(e){
-      if (isOpen && !document.getElementById('fabGroup').contains(e.target)) closeOptions();
-    });
-    document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape' && isOpen) closeOptions();
-    });
-  })();
-  </script>
 
   <!-- ================= QUOTE REQUEST MODAL ================= -->
   <div class="modal-overlay" id="quoteModal">
@@ -2044,7 +2043,7 @@
     })();
   </script>
 
-  <!-- Ã¢Å“Â¨ BUTTON SCROLL-REVEAL ANIMATION -->
+  <!-- * BUTTON SCROLL-REVEAL ANIMATION -->
   <style>
     /* Initial hidden state for animated buttons */
     .btn-animate {
@@ -2172,7 +2171,7 @@
         });
       });
 
-      // IntersectionObserver Ã¢â‚¬â€ trigger when button enters viewport
+      // IntersectionObserver -- trigger when button enters viewport
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
@@ -2301,11 +2300,20 @@
 
       var navigating = false;
 
+      window.addEventListener('pageshow', function () { navigating = false; });
+      function resetTransition() {
+        navigating = false;
+        pt.style.display = 'none';
+        pt.classList.remove('pt-active', 'pt-open');
+      }
+      window.addEventListener('pageshow', resetTransition);
+      document.addEventListener('patel:reset-nav', resetTransition);
       function runTransition(href) {
         if (navigating) return;
         navigating = true;
+        document.dispatchEvent(new CustomEvent("patel:navigating"));
 
-        pt.style.display = 'flex';
+        var _nm = document.querySelector('.nav-menu'); if (_nm && _nm.classList.contains('open')) { _nm.classList.remove('open'); } pt.style.display = 'flex';
 
         requestAnimationFrame(function () {
           requestAnimationFrame(function () {
@@ -2316,7 +2324,7 @@
                 if (href === 'index.html' || href.endsWith('/index.html') || href.endsWith('/')) {
                   sessionStorage.setItem('pt_navigated', '1');
                 }
-                window.location.href = href;
+                if (history.state && history.state.patelOverlay) { window.location.replace(href); } else { window.location.href = href; }
               }, 1200);
             }, 200);
           });
@@ -2396,6 +2404,8 @@
               <option>Composite Doors</option>
               <option>uPVC Doors</option>
               <option>Bifold Doors</option>
+              <option>French Doors</option>
+              <option>Patio Doors</option>
               <option>Aluminium Doors</option>
             </optgroup>
             <optgroup label="Conservatories &amp; Roofing">
@@ -2649,59 +2659,10 @@
     }
   </style>
 
-  <script id="inquiry-modal-js">
-    (function () {
-      var modal = document.getElementById('inquiry-modal');
-      var form = document.getElementById('inquiryForm');
-      var success = document.getElementById('inqSuccess');
-      var closeBtn = document.getElementById('inqClose');
-      if (!modal) return;
-
-      function openModal() {
-        modal.style.display = 'flex';
-        requestAnimationFrame(function () {
-          modal.classList.add('inq-open');
-        });
-        document.body.style.overflow = 'hidden';
-      }
-      function closeModal() {
-        modal.classList.remove('inq-open');
-        setTimeout(function () { modal.style.display = 'none'; }, 300);
-        document.body.style.overflow = '';
-      }
-
-      // Open on all Inquiry buttons
-      document.querySelectorAll('.inq-open-btn').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-          e.preventDefault();
-          openModal();
-        });
-      });
-
-      closeBtn.addEventListener('click', closeModal);
-      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
-
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          // Basic validation
-          var name = document.getElementById('inqName').value.trim();
-          var phone = document.getElementById('inqPhone').value.trim();
-          var email = document.getElementById('inqEmail').value.trim();
-          if (!name || !phone || !email) {
-            alert('Please fill in Name, Phone and Email fields.');
-            return;
-          }
-          // Show success
-          form.style.display = 'none';
-          success.style.display = 'flex';
-        });
-      }
-    })();
-  </script>
+  <script src="js/inquiries.js" id="inquiry-modal-js"></script>
 
 
+  <script src="js/back-nav.js"></script>
 </body>
 
 </html>
