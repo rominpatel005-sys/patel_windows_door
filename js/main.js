@@ -633,21 +633,42 @@
         const countryText = countryInput && countryInput.value ? ` [${countryInput.value}]` : '';
         const notesText = notesInput ? notesInput.value.trim() : '';
 
-        const finishUI = () => {
-          submitBtn.textContent = '✓ Inquiry Sent Successfully!';
-          submitBtn.style.background = '#10b981';
-          submitBtn.style.color = '#ffffff';
+        const finishUI = (res) => {
+          const emailRes = res && res.emailResult;
+          const ok = Boolean(emailRes && emailRes.ok);
+          let errBox = form.querySelector('.quote-email-status');
 
-          setTimeout(() => {
-            const modal = document.getElementById('quoteModal');
-            if (modal) modal.classList.remove('open');
+          if (ok) {
+            if (errBox) errBox.remove();
+            submitBtn.textContent = '✓ Inquiry Sent Successfully!';
+            submitBtn.style.background = '#10b981';
+            submitBtn.style.color = '#ffffff';
+
+            setTimeout(() => {
+              const modal = document.getElementById('quoteModal');
+              if (modal) modal.classList.remove('open');
+              submitBtn.disabled = false;
+              submitBtn.textContent = origText;
+              submitBtn.style.background = '';
+              submitBtn.style.color = '';
+              form.reset();
+              if (fileMsg) fileMsg.textContent = 'Drag and drop Architectural Blueprint / CAD (DWG, PDF, ZIP) or click to browse';
+            }, 1800);
+          } else {
             submitBtn.disabled = false;
             submitBtn.textContent = origText;
-            submitBtn.style.background = '';
-            submitBtn.style.color = '';
-            form.reset();
-            if (fileMsg) fileMsg.textContent = 'Drag and drop Architectural Blueprint / CAD (DWG, PDF, ZIP) or click to browse';
-          }, 1800);
+            if (!errBox) {
+              errBox = document.createElement('div');
+              errBox.className = 'quote-email-status';
+              errBox.style.cssText = 'margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.45);text-align:left;';
+              form.appendChild(errBox);
+            }
+            if (window.PatelInquiries && typeof window.PatelInquiries.formatErrorHtml === 'function') {
+              errBox.innerHTML = window.PatelInquiries.formatErrorHtml(emailRes);
+            } else {
+              errBox.innerHTML = '<strong style="color:#fcd34d;">Email could not be sent.</strong>';
+            }
+          }
         };
 
         if (window.PatelInquiries && typeof window.PatelInquiries.submit === 'function') {
@@ -659,7 +680,7 @@
             message: (notesText + countryText).trim()
           }).then(finishUI);
         } else {
-          setTimeout(finishUI, 900);
+          finishUI({ emailResult: { ok: false, message: 'Email handler failed to load.' } });
         }
       });
     }

@@ -586,10 +586,66 @@
         alert('Please select a star rating!');
         return;
       }
-      document.getElementById('feedbackForm').style.display = 'none';
-      document.getElementById('fbThanks').style.display = 'block';
-      // Scroll to thank you message
-      document.getElementById('fbThanks').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      var form = document.getElementById('feedbackForm');
+      var nameEl = document.getElementById('fbName');
+      var emailEl = document.getElementById('fbEmail');
+      var productEl = document.getElementById('fbProduct');
+      var messageEl = document.getElementById('fbMessage');
+      var recommendEl = document.querySelector('input[name="fbRecommend"]:checked');
+      var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+      var origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+
+      var productLabel = (productEl && productEl.selectedIndex >= 0 && productEl.value)
+        ? productEl.options[productEl.selectedIndex].textContent.trim()
+        : 'General Service';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending Feedback...';
+      }
+
+      function handleResult(res) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origBtnHtml;
+        }
+        var errBox = form ? form.querySelector('.fb-email-error') : null;
+        if (res && res.ok) {
+          if (errBox) errBox.remove();
+          document.getElementById('feedbackForm').style.display = 'none';
+          document.getElementById('fbThanks').style.display = 'block';
+          document.getElementById('fbThanks').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          if (form && !errBox) {
+            errBox = document.createElement('div');
+            errBox.className = 'fb-email-error';
+            errBox.style.cssText = 'margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.45);text-align:left;';
+            form.appendChild(errBox);
+          }
+          if (errBox && window.PatelInquiries && typeof window.PatelInquiries.formatErrorHtml === 'function') {
+            errBox.innerHTML = window.PatelInquiries.formatErrorHtml(res);
+          } else if (errBox) {
+            errBox.innerHTML = '<strong style="color:#fcd34d;">Feedback email could not be sent right now.</strong>';
+          }
+        }
+      }
+
+      if (window.PatelInquiries && typeof window.PatelInquiries.sendFeedback === 'function') {
+        window.PatelInquiries.sendFeedback({
+          name: nameEl ? nameEl.value.trim() : '',
+          email: emailEl ? emailEl.value.trim() : '',
+          product: productEl ? productEl.value : '',
+          productLabel: productLabel,
+          rating: parseInt(rating),
+          recommend: recommendEl ? recommendEl.value : '',
+          message: messageEl ? messageEl.value.trim() : '',
+          sourcePage: 'contact.html',
+          date: new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' })
+        }).then(handleResult);
+      } else {
+        handleResult({ ok: false, message: 'Email handler failed to load.' });
+      }
     }
 
     // Auto-scroll to feedback section if URL has #feedback

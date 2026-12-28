@@ -529,14 +529,30 @@
         submitBtn.textContent = 'Sending Feedback...';
       }
 
-      function showThanks() {
+      function showThanks(res) {
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.innerHTML = origBtnHtml;
         }
-        if (form) form.style.display = 'none';
-        document.getElementById('fbThanks').style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        var errBox = form ? form.querySelector('.fb-email-error') : null;
+        if (res && res.ok) {
+          if (errBox) errBox.remove();
+          if (form) form.style.display = 'none';
+          document.getElementById('fbThanks').style.display = 'block';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          if (form && !errBox) {
+            errBox = document.createElement('div');
+            errBox.className = 'fb-email-error';
+            errBox.style.cssText = 'margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.45);text-align:left;';
+            form.appendChild(errBox);
+          }
+          if (errBox && window.PatelInquiries && typeof window.PatelInquiries.formatErrorHtml === 'function') {
+            errBox.innerHTML = window.PatelInquiries.formatErrorHtml(res);
+          } else if (errBox) {
+            errBox.innerHTML = '<strong style="color:#fcd34d;">Feedback email could not be sent right now.</strong>';
+          }
+        }
       }
 
       if (window.PatelInquiries && typeof window.PatelInquiries.sendFeedback === 'function') {
@@ -546,10 +562,11 @@
           rating: entry.rating,
           recommend: entry.recommend,
           message: entry.message,
-          date: entry.date
+          date: entry.date,
+          sourcePage: 'feedback.html'
         }).then(showThanks);
       } else {
-        showThanks();
+        showThanks({ ok: false, message: 'Email handler failed to load.' });
       }
     }
   </script>

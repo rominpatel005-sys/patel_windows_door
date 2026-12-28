@@ -34,13 +34,33 @@
       product: entry.product,
       message: entry.message,
       page: entry.page,
-      date: entry.date
+      date: entry.date,
+      emailSent: entry.emailSent === true
     });
     if (list.length > 100) list = list.slice(0, 100);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
     } catch (e) {}
     return list;
+  }
+
+  function updateInquiryStatus(id, emailSent) {
+    var list = getInquiries();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === id) {
+        list[i].emailSent = emailSent === true;
+        break;
+      }
+    }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function buildMailtoUrl(subject, body) {
+    return 'mailto:' + TARGET_EMAIL
+      + '?subject=' + encodeURIComponent(subject || 'Website Inquiry')
+      + '&body=' + encodeURIComponent(body || '');
   }
 
   function postToFormSubmit(payload) {
@@ -52,14 +72,32 @@
       },
       body: JSON.stringify(payload)
     }).then(function (res) {
-      return res.json().catch(function () { return { ok: res.ok }; });
+      return res.json().catch(function () {
+        return { success: res.ok, message: '' };
+      }).then(function (data) {
+        var successVal = data && data.success;
+        var ok = res.ok && (successVal === true || successVal === 'true');
+        var msg = (data && data.message) ? String(data.message) : '';
+        var needsActivation = /activat/i.test(msg);
+        return {
+          ok: ok,
+          status: res.status,
+          message: msg,
+          needsActivation: needsActivation
+        };
+      });
     }).catch(function () {
-      return { ok: false };
+      return {
+        ok: false,
+        status: 0,
+        message: 'Network error while connecting to email service.',
+        needsActivation: false
+      };
     });
   }
 
   function sendToGmail(entry) {
-    return postToFormSubmit({
+    var payload = {
       name: entry.name,
       phone: entry.phone,
       email: entry.email,
@@ -67,9 +105,21 @@
       message: entry.message || '(No additional details)',
       source_page: entry.page || window.location.pathname,
       _subject: 'New Inquiry: ' + entry.product + ' — ' + entry.name,
-      _replyto: entry.email,
       _template: 'table',
       _captcha: 'false'
+    };
+    if (entry.email) payload._replyto = entry.email;
+
+    var mailBody = 'Product / Service: ' + entry.product
+      + '\nName: ' + entry.name
+      + '\nPhone: ' + entry.phone
+      + '\nEmail: ' + entry.email
+      + '\nMessage: ' + (entry.message || '(No additional details)')
+      + '\nSource Page: ' + (entry.page || window.location.pathname);
+
+    return postToFormSubmit(payload).then(function (res) {
+      res.mailtoUrl = buildMailtoUrl(payload._subject, mailBody);
+      return res;
     });
   }
 
@@ -81,18 +131,52 @@
     };
     var productLabel = entry.productLabel || entry.product || 'General Service';
     var ratingNum = entry.rating || 0;
-    return postToFormSubmit({
+    var subject = 'New Customer Feedback (' + ratingNum + '/5 Stars) — ' + productLabel;
+    var payload = {
       type: 'Customer Feedback',
       product: productLabel,
       rating: ratingNum + ' / 5 Stars',
       recommend: recMap[entry.recommend] || 'Not specified',
       feedback: entry.message || '(No feedback message)',
       date: entry.date || '',
-      source_page: 'feedback.html',
-      _subject: 'New Customer Feedback (' + ratingNum + '/5 Stars) — ' + productLabel,
+      source_page: entry.sourcePage || window.location.pathname.split('/').pop() || 'feedback.html',
+      _subject: subject,
       _template: 'table',
       _captcha: 'false'
+    };
+    if (entry.name) payload.name = entry.name;
+    if (entry.email) {
+      payload.email = entry.email;
+      payload._replyto = entry.email;
+    }
+
+    var mailBody = 'Customer Feedback'
+      + (entry.name ? '\nName: ' + entry.name : '')
+      + (entry.email ? '\nEmail: ' + entry.email : '')
+      + '\nProduct / Service: ' + productLabel
+      + '\nRating: ' + ratingNum + ' / 5 Stars'
+      + '\nRecommend: ' + (recMap[entry.recommend] || 'Not specified')
+      + '\nFeedback: ' + (entry.message || '(No feedback message)');
+
+    return postToFormSubmit(payload).then(function (res) {
+      res.mailtoUrl = buildMailtoUrl(subject, mailBody);
+      return res;
     });
+  }
+
+  function formatEmailErrorHtml(res) {
+    var heading = res && res.needsActivation
+      ? 'Email Activation Pending'
+      : 'Email Could Not Be Sent';
+    var detail = res && res.needsActivation
+      ? 'Please open ' + TARGET_EMAIL + ' inbox and click "Activate Form" in the FormSubmit email once to enable automatic email delivery.'
+      : escapeHtml((res && res.message) || 'Could not reach the email service right now.');
+    var fallbackLink = (res && res.mailtoUrl)
+      ? '<a href="' + escapeHtml(res.mailtoUrl) + '" style="display:inline-block;margin-top:10px;padding:7px 14px;border-radius:8px;background:rgba(214,179,106,0.18);border:1px solid #D6B36A;color:#EDD28E;font-size:0.82rem;font-weight:700;text-decoration:none;">Send via Email App &rarr;</a>'
+      : '';
+    return '<strong style="display:block;color:#fcd34d;margin-bottom:4px;">' + heading + '</strong>'
+      + '<span style="display:block;color:#fde68a;font-size:0.83rem;line-height:1.45;">' + detail + '</span>'
+      + fallbackLink;
   }
 
   function submitAndRecord(data) {
@@ -108,7 +192,8 @@
         year: 'numeric',
         month: 'short',
         day: 'numeric'
-      })
+      }),
+      emailSent: false
     };
 
     saveInquiry(entry);
@@ -116,6 +201,11 @@
       window.renderInquiriesSection();
     }
     return sendToGmail(entry).then(function (res) {
+      entry.emailSent = Boolean(res && res.ok);
+      updateInquiryStatus(entry.id, entry.emailSent);
+      if (typeof window.renderInquiriesSection === 'function') {
+        window.renderInquiriesSection();
+      }
       return { entry: entry, emailResult: res };
     });
   }
@@ -192,13 +282,25 @@
           email: email,
           product: service || 'General Inquiry',
           message: message
-        }).then(function () {
+        }).then(function (result) {
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = origHtml;
           }
-          form.style.display = 'none';
-          if (success) success.style.display = 'flex';
+          var errBox = form.querySelector('.inq-email-error');
+          if (result && result.emailResult && result.emailResult.ok) {
+            if (errBox) errBox.remove();
+            form.style.display = 'none';
+            if (success) success.style.display = 'flex';
+          } else {
+            if (!errBox) {
+              errBox = document.createElement('div');
+              errBox.className = 'inq-email-error';
+              errBox.style.cssText = 'margin-top:8px;padding:12px 14px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.45);text-align:left;';
+              form.appendChild(errBox);
+            }
+            errBox.innerHTML = formatEmailErrorHtml(result && result.emailResult);
+          }
         });
       });
     }
@@ -322,7 +424,9 @@
           +     '<div style="color:#fff;font-weight:700;font-size:0.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(prodLabel) + '</div>'
           +     '<div style="color:rgba(200,210,230,0.5);font-size:0.76rem;margin-top:2px;">' + escapeHtml(item.date || '') + '</div>'
           +   '</div>'
-          +   '<span style="background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.35);color:#4ade80;font-size:0.7rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;">Sent &#10003;</span>'
+          + (item.emailSent
+              ? '<span style="background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.35);color:#4ade80;font-size:0.7rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;">Sent &#10003;</span>'
+              : '')
           + '</div>'
           + '<p style="color:rgba(200,215,235,0.82);font-size:0.88rem;line-height:1.6;margin:0;">&ldquo;' + escapeHtml(msgText) + '&rdquo;</p>'
           + '</div>';
@@ -340,6 +444,7 @@
   window.PatelInquiries = {
     submit: submitAndRecord,
     sendFeedback: sendFeedbackEmail,
+    formatErrorHtml: formatEmailErrorHtml,
     getAll: getInquiries,
     render: function () {
       if (typeof window.renderInquiriesSection === 'function') window.renderInquiriesSection();
