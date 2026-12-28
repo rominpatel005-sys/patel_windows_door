@@ -69,7 +69,7 @@ html {
   scroll-padding-top: 90px;
   font-size: 16px;
   color-scheme: dark;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -78,7 +78,8 @@ body {
   color: var(--text-primary);
   font-family: var(--font-body);
   line-height: 1.6;
-  overflow-x: hidden;
+  padding-top: 83px;
+  overflow-x: clip;
   max-width: 100%;
   -webkit-font-smoothing: antialiased;
 }
@@ -322,8 +323,11 @@ ul {
    HEADER & NAVBAR
    =================================================================== */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 20000;
   background: rgba(10, 14, 23, 0.85);
   backdrop-filter: blur(18px);
@@ -2960,6 +2964,10 @@ ul {
 
 /* --- 992px Breakpoint (Tablets & Mobile Menu Drawer) --- */
 @media (max-width: 992px) {
+  body {
+    padding-top: 81px;
+  }
+
   .site-header {
     height: auto;
     padding: 12px 0;
@@ -4705,7 +4713,7 @@ ul {
 
                     html,
                     body {
-                      overflow-x: hidden !important;
+                      overflow-x: clip !important;
                       max-width: 100vw !important;
                       width: 100% !important;
                     }
@@ -4722,7 +4730,6 @@ ul {
                     /* Common overflow culprits */
                     .container,
                     section,
-                    header,
                     footer,
                     main {
                       max-width: 100% !important;
