@@ -1357,11 +1357,6 @@
               </div>
             </div>
 
-            <div class="warranty-actions">
-              <button type="button" class="btn btn-primary" data-open-modal="quoteModal">Request Free Quote</button>
-              <button type="button" class="btn btn-outline inq-open-btn">Quick Enquiry</button>
-            </div>
-
             <p class="warranty-footnote">
               *Warranty duration depends on product system, glazing specification &amp; hardware, detailed in your final
               written quotation.
@@ -1558,18 +1553,6 @@
           us!</p>
       </div>
 
-      <!-- CTA button -->
-      <div id="testi-cta" style="display:none;text-align:center;margin-top:44px;">
-        <a href="feedback.html" class="btn btn-outline"
-          style="border-color:#D6B36A;color:#D6B36A;font-size:0.95rem;padding:13px 32px;font-weight:700;display:inline-flex;align-items:center;gap:8px;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-          </svg>
-          Share Your Experience
-        </a>
-      </div>
-
     </div>
   </section>
 
@@ -1621,7 +1604,6 @@
       function render() {
         var grid = document.getElementById('testi-grid');
         var empty = document.getElementById('testi-empty');
-        var cta = document.getElementById('testi-cta');
         var summ = document.getElementById('testi-summary');
         if (!grid) return;
 
@@ -1636,7 +1618,6 @@
 
         empty.style.display = 'none';
         grid.style.display = 'grid';
-        cta.style.display = 'block';
         summ.style.display = 'flex';
 
         // Summary
