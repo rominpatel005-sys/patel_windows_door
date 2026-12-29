@@ -8,6 +8,10 @@
 
   var TARGET_EMAIL = 'patelwindowsdoor@gmail.com';
   var STORAGE_KEY = 'patel_inquiries';
+  // Paste your free Web3Forms access key (from https://web3forms.com for patelwindowsdoor@gmail.com)
+  // When set, emails send in <1s directly via Web3Forms instead of FormSubmit.
+  var WEB3FORMS_ACCESS_KEY = '';
+  var WEB3FORMS_URL = 'https://api.web3forms.com/submit';
   var FORMSUBMIT_URL = 'https://formsubmit.co/ajax/' + TARGET_EMAIL;
 
   function escapeHtml(str) {
@@ -63,22 +67,44 @@
       + '&body=' + encodeURIComponent(body || '');
   }
 
-  function postToFormSubmit(payload) {
-    return fetch(FORMSUBMIT_URL, {
+  function postToEmailService(payload) {
+    var useWeb3Forms = Boolean(WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY.trim());
+    var endpoint = useWeb3Forms ? WEB3FORMS_URL : FORMSUBMIT_URL;
+    var bodyObj = Object.assign({}, payload);
+
+    if (useWeb3Forms) {
+      bodyObj.access_key = WEB3FORMS_ACCESS_KEY.trim();
+      bodyObj.subject = bodyObj._subject || 'New Website Submission';
+      bodyObj.from_name = 'Patel Windows & Doors Website';
+      if (bodyObj._replyto) bodyObj.replyto = bodyObj._replyto;
+      delete bodyObj._subject;
+      delete bodyObj._replyto;
+      delete bodyObj._template;
+      delete bodyObj._captcha;
+    }
+
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+
+    var fetchOpts = {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json'
       },
-      body: JSON.stringify(payload)
-    }).then(function (res) {
+      body: JSON.stringify(bodyObj)
+    };
+    if (controller) fetchOpts.signal = controller.signal;
+
+    return fetch(endpoint, fetchOpts).then(function (res) {
+      if (timeoutId) clearTimeout(timeoutId);
       return res.json().catch(function () {
         return { success: res.ok, message: '' };
       }).then(function (data) {
         var successVal = data && data.success;
         var ok = res.ok && (successVal === true || successVal === 'true');
         var msg = (data && data.message) ? String(data.message) : '';
-        var needsActivation = /activat/i.test(msg);
+        var needsActivation = !useWeb3Forms && /activat/i.test(msg);
         return {
           ok: ok,
           status: res.status,
@@ -86,11 +112,15 @@
           needsActivation: needsActivation
         };
       });
-    }).catch(function () {
+    }).catch(function (err) {
+      if (timeoutId) clearTimeout(timeoutId);
+      var timedOut = err && err.name === 'AbortError';
       return {
         ok: false,
         status: 0,
-        message: 'Network error while connecting to email service.',
+        message: timedOut
+          ? 'Email server timed out. Please switch to Web3Forms key or try again.'
+          : 'Network error while connecting to email service.',
         needsActivation: false
       };
     });
@@ -117,7 +147,7 @@
       + '\nMessage: ' + (entry.message || '(No additional details)')
       + '\nSource Page: ' + (entry.page || window.location.pathname);
 
-    return postToFormSubmit(payload).then(function (res) {
+    return postToEmailService(payload).then(function (res) {
       res.mailtoUrl = buildMailtoUrl(payload._subject, mailBody);
       return res;
     });
@@ -158,7 +188,7 @@
       + '\nRecommend: ' + (recMap[entry.recommend] || 'Not specified')
       + '\nFeedback: ' + (entry.message || '(No feedback message)');
 
-    return postToFormSubmit(payload).then(function (res) {
+    return postToEmailService(payload).then(function (res) {
       res.mailtoUrl = buildMailtoUrl(subject, mailBody);
       return res;
     });
@@ -268,6 +298,9 @@
           alert('Please fill in Name, Phone and Email fields.');
           return;
         }
+
+        var oldErr = form.querySelector('.inq-email-error');
+        if (oldErr) oldErr.remove();
 
         var submitBtn = form.querySelector('button[type="submit"]');
         var origHtml = submitBtn ? submitBtn.innerHTML : '';
